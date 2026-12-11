@@ -1,3 +1,4 @@
+import { lerp } from '../easing'
 import * as c from '../log'
 import * as math from '../math/math'
 
@@ -166,7 +167,7 @@ class MassProfiler {
           this.trackedNames[key][key2].averageTotalTime ===
           0
             ? this.trackedNames[key][key2].totalTime
-            : math.lerp(
+            : lerp(
                 this.trackedNames[key][key2]
                   .averageTotalTime || 0,
                 this.trackedNames[key][key2].totalTime || 0,
@@ -175,7 +176,7 @@ class MassProfiler {
         this.trackedNames[key][key2].averageCalls =
           this.trackedNames[key][key2].averageCalls === 0
             ? this.trackedNames[key][key2].calls
-            : math.lerp(
+            : lerp(
                 this.trackedNames[key][key2].averageCalls ||
                   0,
                 this.trackedNames[key][key2].calls || 0,
@@ -189,7 +190,7 @@ class MassProfiler {
     this.avgTotalTime =
       this.avgTotalTime === 0
         ? this.totalTime
-        : math.lerp(this.avgTotalTime, this.totalTime, 0.1)
+        : lerp(this.avgTotalTime, this.totalTime, 0.1)
     this.totalTime = 0
   }
 }

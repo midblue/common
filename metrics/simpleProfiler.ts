@@ -1,4 +1,4 @@
-import { msToTimeString, debug } from '..'
+import { text, debug } from '..'
 
 let id = 0
 
@@ -13,12 +13,12 @@ export function start(enabled = true) {
       if (!enabled) return
       const now = Date.now()
       debug(
-        `⏱[${thisId}] ${name} in ${msToTimeString(
+        `⏱[${thisId}] ${name} in ${text.msToTimeString(
           now - lastTime,
           {
             allowMs: true,
           },
-        )} (${msToTimeString(now - startTime, {
+        )} (${text.msToTimeString(now - startTime, {
           allowMs: true,
         })} since start)`,
       )
@@ -27,7 +27,7 @@ export function start(enabled = true) {
     profilerDone: () => {
       if (!enabled) return
       debug(
-        `⏱[${thisId}] done in ${msToTimeString(
+        `⏱[${thisId}] done in ${text.msToTimeString(
           Date.now() - startTime,
           {
             allowMs: true,
