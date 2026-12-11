@@ -1,88 +1,70 @@
 import type {
   LogFunctionMetadata,
   LogLevel,
+  LogFn,
   Logger,
 } from '../..'
+import { parseStack, shortFilePath } from '../../callSite'
 
-const MAX_TARGET_CHARACTERS = 40
-let targetCharacters = 0
+// * In the browser we hand back the native console methods with a prefix pre-bound
+// * (see `bind`). That means:
+// * - devtools' location link on the right is the REAL caller (Foo.vue:42), clickable + source-mapped,
+// *   in chrome, firefox and safari alike
+// * - warn/error get native yellow/red rows with expandable stack traces
+// * - devtools' level filter (verbose/info/warnings/errors) just works
+// * - timestamps: turn on devtools' own "show timestamps" setting
+// * Plain logs get no prefix at all, so they look exactly like console.log.
 
 const browserLogger: Logger = {
   active: true,
   level: 0,
+  bind: bindBrowserConsole,
   logFunction: logWithBrowserConsole,
 }
 export default browserLogger
 
-const consoleLevelPrefixes: { [key in LogLevel]: string } =
-  {
-    0: `🐛`,
-    1: `ℹ️`,
-    2: `⚠️`,
-    3: `🚨`,
-  }
+// * note: level 0 deliberately uses console.log, not console.debug:
+// * chrome hides console.debug unless "verbose" is switched on.
+const levelMethods: { [key in LogLevel]: LogMethod } = {
+  0: `log`,
+  1: `info`,
+  2: `warn`,
+  3: `error`,
+}
+type LogMethod = `log` | `info` | `warn` | `error`
 
-const consoleLevelStyles: { [key in LogLevel]: string } = {
-  0: `color: #ccc; font-weight: normal;`,
-  1: `color: blue; font-weight: bold;`,
-  2: `color: orange; font-weight: bold;`,
-  3: `color: red; font-weight: bold; background: yellow;`,
+// * a small colored tag for info (which browsers otherwise render identically to log)
+const levelPrefixes: { [key in LogLevel]: string[] } = {
+  0: [],
+  1: [`%cinfo`, `color: #2a6fdb; font-weight: bold;`],
+  2: [],
+  3: [],
 }
 
+function bindBrowserConsole(level: LogLevel): LogFn {
+  return console[levelMethods[level]].bind(
+    console,
+    ...levelPrefixes[level],
+  )
+}
+
+// * fallback, only used if more than one logger is active at once:
+// * we're inside a wrapper then, so we write the caller's location into the message ourselves.
 function logWithBrowserConsole(
-  { level, timestampMs, stackTrace }: LogFunctionMetadata,
+  { level, stackTrace }: LogFunctionMetadata,
   ...content: any[]
 ) {
-  let trace = getTraceAsTruncatedString(stackTrace)
-
-  const prefix = consoleLevelPrefixes[level]
-  let intro = `${prefix} ${msToTimestamp(
-    timestampMs,
-  )} ${trace}`
-
-  const characters = intro.length
-  if (characters > targetCharacters) {
-    targetCharacters = Math.min(
-      characters,
-      MAX_TARGET_CHARACTERS,
-    )
-  }
-
-  if (characters < targetCharacters) {
-    intro = intro.padEnd(targetCharacters, `.`)
-  }
-
-  console.log(
-    `%c${intro}`,
-    consoleLevelStyles[level],
+  const site = parseStack(stackTrace)[0]
+  const location = site
+    ? `${shortFilePath(site.file)}:${site.line}${
+        site.functionName ? ` ` + site.functionName : ``
+      }`
+    : ``
+  const [format = ``, ...formatArgs] = levelPrefixes[level]
+  console[levelMethods[level]](
+    `${format}%c ${location}`,
+    ...formatArgs,
+    `color: gray; font-weight: normal;`,
     ...content,
   )
-}
-
-function msToTimestamp(ms: number) {
-  const date = new Date(ms)
-  return date.toTimeString().split(` `)[0]
-}
-
-function getTraceAsTruncatedString(trace: string) {
-  const stack = trace || new Error().stack
-  if (!stack) return ``
-  const lines = stack.split(`\n`)
-  const relevantLine = lines.find(
-    (line) =>
-      !line.includes(`common/log`) &&
-      !line.includes(`node_modules`),
-  )
-  if (!relevantLine) return ``
-
-  const functionName = relevantLine
-    .split(`<`)[0]
-    .split(`@`)[0]
-    .replace(/\//g, ``)
-  const fileName = relevantLine
-    .split(`.`)[0]
-    .split(`/`)
-    .pop()
-
-  return `/` + fileName + ` ` + functionName
 }

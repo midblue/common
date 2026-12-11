@@ -3,9 +3,17 @@ import type {
   LogLevel,
   Logger,
 } from '../..'
+import { parseStack, shortFilePath } from '../../callSite'
 
+// * Output looks like:
+// *   14:02:11 log   server/api/feed.ts:12 subscribe ....  Fetching feed { url: '...' }
+// *   14:02:12 warn  components/Machine.vue:190 save .....  Something odd
+// * - the path is relative to cwd, so `file:line` is ctrl/cmd-clickable in the vscode terminal
+// * - warn/error go to stderr, so pm2 puts them in its error log too
+// * - set NO_COLOR=1 to strip colors (e.g. for plain log files)
+
+const MAX_TARGET_CHARACTERS = 50
 let targetCharacters = 0
-const MAX_TARGET_CHARACTERS = 40
 
 const nodeConsoleLogger: Logger = {
   active: true,
@@ -14,104 +22,77 @@ const nodeConsoleLogger: Logger = {
 }
 export default nodeConsoleLogger
 
-const reset = `\x1b[0m`,
-  dim = `\x1b[2m`,
-  bright = `\x1b[1m`
+const useColor = !(globalThis as any).process?.env?.NO_COLOR
+const ansi = (code: string) => (useColor ? code : ``)
+const reset = ansi(`\x1b[0m`),
+  dim = ansi(`\x1b[2m`),
+  red = ansi(`\x1b[31m`),
+  yellow = ansi(`\x1b[33m`),
+  blue = ansi(`\x1b[34m`)
 
-const colors = {
-  gray: `\x1b[2m`,
-  red: `\x1b[31m`,
-  green: `\x1b[32m`,
-  yellow: `\x1b[33m`,
-  blue: `\x1b[34m`,
-  pink: `\x1b[35m`,
-  cyan: `\x1b[36m`,
-  white: `\x1b[37m`,
+const levelLabels: { [key in LogLevel]: string } = {
+  0: `log  `,
+  1: `info `,
+  2: `warn `,
+  3: `error`,
 }
+// * color for the level label, and for any plain-string message content
+const levelColors: { [key in LogLevel]: string } = {
+  0: ``,
+  1: blue,
+  2: yellow,
+  3: red,
+}
+const levelMethods: { [key in LogLevel]: LogMethod } = {
+  0: `log`,
+  1: `info`,
+  2: `warn`,
+  3: `error`,
+}
+type LogMethod = `log` | `info` | `warn` | `error`
 
-const consoleLevelPrefixes: { [key in LogLevel]: string } =
-  {
-    0: `🐛`,
-    1: `ℹ️`,
-    2: `⚠️`,
-    3: `🚨`,
-  }
-const consoleLevelColors: { [key in LogLevel]: string } = {
-  0: colors.gray,
-  1: colors.blue,
-  2: colors.yellow,
-  3: colors.red,
-}
 function logWithNodeConsole(
   { level, timestampMs, stackTrace }: LogFunctionMetadata,
   ...content: any[]
 ) {
-  let trace = getTraceAsTruncatedString(stackTrace)
-
-  const prefix = consoleLevelPrefixes[level]
-  let intro =
-    prefix + msToTimestamp(timestampMs) + ` ` + trace
-
-  const characters = intro.length
-  if (characters > targetCharacters)
+  let location = getLocation(stackTrace)
+  if (location.length > targetCharacters)
     targetCharacters = Math.min(
-      characters,
+      location.length,
       MAX_TARGET_CHARACTERS,
     )
+  if (location.length < targetCharacters)
+    location = (location + ` `).padEnd(targetCharacters, `.`)
 
-  if (characters < targetCharacters)
-    intro = intro.padEnd(targetCharacters, `.`)
+  const color = levelColors[level]
+  const intro =
+    `${dim}${msToTimestamp(timestampMs)}${reset} ` +
+    `${color}${levelLabels[level]}${reset} ` +
+    `${dim}${location}${reset}`
 
-  console.log(
-    wrapInColor(intro, colors.gray) +
-      consoleLevelColors[level],
-    ...content,
-    reset,
-  )
+  // * only color plain strings: objects keep node's own inspect coloring
+  const coloredContent = color
+    ? content.map((part) =>
+        typeof part === `string`
+          ? `${color}${part}${reset}`
+          : part,
+      )
+    : content
+
+  console[levelMethods[level]](intro, ...coloredContent)
 }
 
 function msToTimestamp(ms: number) {
-  const date = new Date(ms)
-  return date.toTimeString().split(` `)[0]
+  return new Date(ms).toTimeString().split(` `)[0]
 }
 
-function getTraceAsTruncatedString(trace: string) {
-  const stack = trace || new Error().stack
-  if (!stack) return ``
-  const lines = stack.split(`\n`)
-  const index = lines.findIndex(
-    (line) =>
-      !line.includes(`common/log`) &&
-      !line.includes(`executeLog`) &&
-      !line.includes(`debug`) &&
-      !line.includes(`info`) &&
-      !line.includes(`warn`) &&
-      !line.includes(`error`) &&
-      line.includes(`at`),
-  )
-  const line = lines[index]
-  if (!line) return ``
-  return (
-    `/` +
-    /\((.*?)\)/
-      .exec(line.trim() || ``)?.[1]
-      ?.split(`/`)
-      .slice(-2)
-      .join(`/`)
-      .split(`:`)[0]
-      .replace(/\.[jt]s$/, ``)
-      .replace(/dist\//g, ``) +
-    // .slice(0, 2)
-    // .join(':') || '')
-    ` ` +
-    (line.trim().split(` `)?.[1]?.split(`.`).slice(-1) ||
-      ``)
-  )
-}
-
-function wrapInColor(
-  text: string,
-  color: string,
-): string[] {
-  return [`${reset}${color || ``}${text}${reset}`]
+// * "server/api/feed.ts:12 subscribe"
+function getLocation(stackTrace: string) {
+  const site = parseStack(stackTrace)[0]
+  if (!site) return `?`
+  const cwd = (globalThis as any).process?.cwd?.()
+  const file = `${shortFilePath(site.file, cwd)}:${site.line}`
+  return site.functionName
+    ? `${file} ${site.functionName}`
+    : file
 }
