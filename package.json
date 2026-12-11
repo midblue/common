@@ -1,0 +1,10 @@
+{
+  "name": "@j/common",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./common.scss": "./common.scss"
+  }
+}

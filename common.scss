@@ -1,0 +1,1167 @@
+/* ============================================================ */
+/* 1. VARIABLES */
+/* ============================================================ */
+
+:root {
+  /* --- color: base hue / saturation multiplier */
+  --h: 60;
+  --sMult: 1;
+
+  /* --- color: backgrounds */
+  --bg: hsl(var(--h), calc(5% * var(--sMult)), 100%);
+  --bg2: hsl(var(--h), calc(10% * var(--sMult)), 95%);
+  --bg3: hsl(var(--h), calc(20% * var(--sMult)), 90%);
+
+  /* --- color: text */
+  --text: hsl(var(--h), calc(50% * var(--sMult)), 10%);
+  --text2: hsl(var(--h), calc(45% * var(--sMult)), 15%);
+  --text3: hsl(var(--h), calc(40% * var(--sMult)), 20%);
+
+  /* --- color: accents */
+  --highlight: hsl(
+    var(--h),
+    calc(100% * min(1, var(--sMult) + 0.5)),
+    70%
+  );
+  --highlight2: hsl(
+    var(--h),
+    calc(100% * min(1, var(--sMult) + 0.5)),
+    80%
+  );
+  --highlight3: hsl(
+    var(--h),
+    calc(100% * min(1, var(--sMult) + 0.5)),
+    35%
+  );
+
+  /* --- color: status */
+  --success: hsl(120, 80%, 40%);
+
+  --warningH: 15;
+  --warning: hsl(var(--warningH), 80%, 57%);
+  --warningL: hsl(var(--warningH), 85%, 65%);
+
+  /* --- typography */
+  --lineHeight: 1.5;
+
+  --fontStack:
+    'DM Sans', 'Noto Sans JP', 'Noto Sans', 'Helvetica',
+    'Arial', 'Noto Color Emoji', 'Noto Emoji', 'Yu Gothic',
+    'YuGothic', '游ゴシック', 'Hiragino Kaku Gothic ProN',
+    sans-serif;
+
+  /* --- radii */
+  --borderRadius: 6px;
+  --borderRadius2: calc(var(--borderRadius) * 2);
+
+  /* --- spacing */
+  --pagePadLr: 2.5rem;
+  --pagePadTb: 2.5rem;
+  --pageMaxWidth: 450px;
+
+  --marTiny: 0.5em;
+  --marSmall: 1em;
+  --mar: 2em;
+  --marBig: 4em;
+
+  @media (max-width: 768px) {
+    --mar: 1.5em;
+    --marBig: 2em;
+  }
+}
+
+/* ============================================================ */
+/* 2. BASE / RESET */
+/* ============================================================ */
+
+html {
+  font-size: 17px;
+  line-height: var(--lineHeight);
+  font-family: var(--fontStack);
+  box-sizing: border-box;
+  overscroll-behavior: none;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body,
+html {
+  max-width: 100%;
+  min-width: 100%;
+  margin: 0;
+  min-height: 100vh;
+}
+
+#__nuxt {
+  min-height: 100vh;
+
+  & > * {
+    min-height: 100vh;
+  }
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a,
+a:active,
+a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:not(.button):hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+}
+
+hr {
+  border: 1px dashed var(--bg3);
+  width: 100%;
+  margin: 2em 0;
+}
+
+/* ============================================================ */
+/* 3. HEADINGS */
+/* ============================================================ */
+
+h1,
+.h1 {
+  font-weight: normal;
+  font-size: 3em;
+  line-height: 1.1;
+}
+h2,
+.h2 {
+  font-weight: normal;
+  font-size: 2em;
+  line-height: 1.2;
+}
+h3,
+.h3 {
+  font-weight: 600;
+  font-size: 1.5em;
+  line-height: 1.3;
+}
+h4,
+.h4 {
+  font-weight: 600;
+  font-size: 1.2em;
+  line-height: 1.4;
+}
+
+/* ============================================================ */
+/* 4. PAGE LAYOUT */
+/* ============================================================ */
+
+.page {
+  position: relative;
+  padding: var(--pagePadTb)
+    calc(max(var(--pagePadLr), (100vw - var(--pageMaxWidth)) / 2));
+}
+
+/* ============================================================ */
+/* 5. COMPONENTS */
+/* ============================================================ */
+
+/* --- icons */
+
+.iconify {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  flex-grow: 0;
+}
+
+.keyIcon {
+  display: inline-block;
+  border: 1px solid var(--bg3);
+  background: var(--bg2);
+  color: var(--text3);
+  text-transform: uppercase;
+  line-height: 1;
+  font-weight: 600;
+  font-size: 0.7em;
+  padding: 2px 4px;
+  text-align: center;
+  min-width: 16px;
+  border-radius: 4px;
+  box-shadow: 0 2px 0px var(--bg3);
+  margin-bottom: 2px;
+
+  /* @media (max-width: 768px) { */
+  /*   display: none; */
+  /* } */
+}
+
+/* --- buttons */
+
+button,
+.button {
+  --buttonBg: var(--bg2);
+  --buttonBgHover: var(--bg3);
+  --buttonBgActive: var(--bg);
+  --buttonColor: var(--text);
+  --buttonColorHover: var(--text);
+  --buttonColorActive: var(--bg);
+
+  display: inline-block;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  margin: 0;
+  padding: 1em 2em;
+  border-radius: var(--borderRadius);
+  box-shadow: inset 0 0 0 1px var(--bg3);
+  background: var(--buttonBg);
+  color: var(--buttonColor);
+
+  &:hover {
+    background: var(--buttonBgHover);
+    color: var(--buttonColorHover);
+  }
+
+  /* variants */
+
+  &.primary {
+    --buttonBg: var(--highlight);
+    --buttonBgHover: var(--highlight2);
+    --buttonBgActive: var(--highlight);
+    --buttonColor: var(--text);
+    --buttonColorHover: var(--text);
+    --buttonColorActive: var(--text);
+    box-shadow: 0 0 0 1px var(--buttonBgActive);
+
+    &:hover {
+      background: var(--buttonBgHover);
+    }
+  }
+
+  &.primary2 {
+    --buttonBg: var(--highlight3);
+    --buttonBgHover: var(--highlight);
+    --buttonBgActive: var(--highlight3);
+    --buttonColor: var(--bg);
+    --buttonColorHover: var(--bg);
+    --buttonColorActive: var(--bg);
+    box-shadow: none;
+
+    &:hover {
+      background: var(--buttonBgHover);
+    }
+  }
+
+  &.invert {
+    --buttonBg: var(--text);
+    --buttonBgHover: var(--text2);
+    --buttonBgActive: var(--text);
+    --buttonColor: var(--bg);
+    --buttonColorHover: var(--bg);
+    --buttonColorActive: var(--bg);
+    box-shadow: none;
+  }
+
+  /* sizes */
+
+  &.big {
+    font-size: 1em !important;
+    padding: 2em 3em;
+    border-radius: var(--borderRadius2);
+  }
+  &.small {
+    font-size: 1em !important;
+    padding: 0.5em 1em;
+  }
+  &.icon {
+    font-size: 1.5em !important;
+    line-height: 1;
+
+    & > * {
+      margin-bottom: -0.1em;
+    }
+  }
+}
+
+/* --- button groups */
+
+.buttonRow {
+  display: flex;
+  align-items: stretch;
+
+  & > * {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  & > :first-child {
+    border-top-left-radius: var(--borderRadius);
+    border-bottom-left-radius: var(--borderRadius);
+  }
+  & > :last-child {
+    border-top-right-radius: var(--borderRadius);
+    border-bottom-right-radius: var(--borderRadius);
+  }
+}
+
+.buttonColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  & > * {
+    margin-left: 0;
+    margin-right: 0;
+    flex-grow: 1;
+    margin-bottom: 0;
+  }
+  & > *,
+  & > * > * {
+    border-radius: 0 !important;
+  }
+
+  & > :first-child {
+    border-top-left-radius: var(--borderRadius) !important;
+    border-top-right-radius: var(--borderRadius) !important;
+
+    & > :first-child {
+      border-top-left-radius: var(--borderRadius) !important;
+    }
+    & > :last-child {
+      border-top-right-radius: var(--borderRadius) !important;
+    }
+  }
+  & > :last-child {
+    border-bottom-left-radius: var(--borderRadius) !important;
+    border-bottom-right-radius: var(--borderRadius) !important;
+
+    & > :first-child {
+      border-bottom-left-radius: var(--borderRadius) !important;
+    }
+    & > :last-child {
+      border-bottom-right-radius: var(--borderRadius) !important;
+    }
+  }
+}
+
+/* --- form fields */
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  border: none;
+  background: var(--bg2);
+  box-shadow: inset 0 0 0 1px var(--bg3);
+  color: var(--text);
+  padding: 0.5em 1em;
+  border-radius: var(--borderRadius);
+  margin: 0.5em 0;
+}
+
+select option {
+  background: var(--bg2);
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1em;
+  background: var(--bg2);
+  border-radius: 0.5em;
+  outline: none;
+  opacity: 1;
+  margin-top: 0.8em;
+  margin-bottom: 1em;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    width: 1.5em;
+    height: 1.5em;
+    background: var(--highlight);
+    border-radius: var(--borderRadius);
+    cursor: pointer;
+  }
+
+  &::-moz-range-thumb {
+    width: 1.5em;
+    height: 1.5em;
+    border: none;
+    background: var(--highlight);
+    border-radius: var(--borderRadius);
+    cursor: pointer;
+  }
+}
+
+input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 2.4em;
+  height: 2.4em;
+  padding: 0;
+  margin: 0.5em 0;
+  display: inline-grid;
+  place-content: center;
+  vertical-align: middle;
+  cursor: pointer;
+  background: var(--bg2);
+  box-shadow: inset 0 0 0 1px var(--bg3);
+  border-radius: var(--borderRadius);
+
+  &::after {
+    content: '';
+    width: 0.4em;
+    height: 0.75em;
+    border: solid var(--text);
+    border-width: 0 0.15em 0.15em 0;
+    transform: translateY(-0.05em) rotate(45deg) scale(0);
+    transition: transform 0.1s ease-in-out;
+  }
+
+  &:checked {
+    background: var(--highlight);
+    box-shadow: none;
+
+    &::after {
+      transform: translateY(-0.15em) translateX(0.05em)
+        rotate(45deg) scale(1.2);
+    }
+  }
+}
+
+/* --- keyboard focus */
+
+button,
+.button,
+input,
+textarea,
+select {
+  &:focus-visible {
+    outline: 2px solid var(--highlight);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================ */
+/* 6. UTILITIES */
+/* (order matters: later sections win ties with earlier ones) */
+/* ============================================================ */
+
+/* --- text color */
+
+.warning {
+  color: var(--warningL);
+  font-weight: 500;
+}
+.success {
+  color: var(--success);
+  font-weight: 500;
+}
+.highlight {
+  color: var(--highlight);
+}
+.hoverHighlight:hover {
+  color: var(--highlight);
+}
+.text2 {
+  color: var(--text2);
+}
+.text3 {
+  color: var(--text3);
+}
+
+/* --- text size / weight / style */
+
+.sub {
+  font-size: 0.9em;
+  opacity: 0.6;
+  line-height: 1.2;
+}
+.small {
+  font-size: 0.8em;
+  line-height: 1.2;
+}
+.small2 {
+  font-size: 0.65em;
+  line-height: 1.2;
+}
+.medium {
+  font-size: 0.9em;
+}
+.big {
+  font-size: 1.5em;
+  line-height: 1.3;
+}
+
+.bold {
+  font-weight: 700;
+}
+.black {
+  font-weight: 900;
+}
+.normal {
+  font-weight: normal !important;
+}
+
+.uppercase,
+.caps {
+  text-transform: uppercase;
+}
+.smallCaps {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8em;
+}
+
+.underline {
+  text-decoration: underline;
+}
+.strikethrough {
+  text-decoration: line-through;
+}
+
+/* --- text layout */
+
+.textCenter {
+  text-align: center !important;
+}
+.textRight {
+  text-align: right !important;
+}
+.textLeft {
+  text-align: left !important;
+}
+
+.pre {
+  white-space: pre-wrap;
+}
+.noWrap {
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+.breakWord {
+  word-break: break-word;
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- backgrounds & blending */
+
+.bg {
+  background: var(--bg);
+}
+.bg2 {
+  background: var(--bg2);
+}
+.bg3 {
+  background: var(--bg3);
+}
+.noBg {
+  background: none !important;
+}
+
+.screen {
+  mix-blend-mode: screen;
+}
+.multiply {
+  mix-blend-mode: multiply;
+}
+
+/* --- borders, radius, outline */
+
+.borderRadius {
+  border-radius: var(--borderRadius);
+}
+.borderRadius2 {
+  border-radius: var(--borderRadius2);
+}
+.noBorderRadius {
+  border-radius: 0 !important;
+}
+.rounded {
+  border-radius: 0.5em;
+  overflow: hidden;
+}
+.outline {
+  box-shadow: 0 0 0 0.2em rgba(0, 0, 0, 0.5);
+}
+
+/* --- sizing */
+
+.fullWidth {
+  width: 100%;
+}
+.fullHeight {
+  min-height: 100%;
+  height: 100%;
+}
+.pageHeight {
+  min-height: 100vh;
+}
+
+/* --- display */
+
+.block {
+  display: block;
+}
+.inline,
+.inlineBlock {
+  display: inline-block;
+}
+
+/* --- flex */
+
+.flex {
+  display: flex !important;
+}
+.flexWrap {
+  display: flex !important;
+  flex-wrap: wrap;
+}
+.flexRow {
+  display: flex !important;
+  flex-direction: row;
+}
+.flexColumn {
+  display: flex !important;
+  flex-direction: column;
+}
+.flexCenter {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.flexVerticalCenter,
+.flexVertCenter {
+  display: flex !important;
+  align-items: center;
+}
+.flexHorizontalCenter,
+.flexHorizCenter {
+  display: flex !important;
+  justify-content: center;
+}
+.flexBetween {
+  display: flex !important;
+  justify-content: space-between;
+}
+.flexStretch {
+  display: flex !important;
+  align-items: stretch;
+  justify-content: stretch;
+  & > * {
+    flex-grow: 1;
+  }
+}
+.flexEnd {
+  display: flex !important;
+  justify-content: flex-end;
+}
+
+/* align (flex + grid) */
+.alignStart {
+  align-items: flex-start;
+}
+.alignEnd {
+  align-items: flex-end;
+}
+.alignBaseline {
+  align-items: baseline;
+}
+.alignSelfCenter {
+  align-self: center;
+}
+
+/* flex children */
+.noFlex,
+.flexNone {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+.flexGrow {
+  flex-grow: 1;
+}
+.flexShrink {
+  flex-shrink: 1;
+}
+
+/* --- grid */
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.grid6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.grid7 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.grid8 {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+/* set --gridMin inline to change the column min width */
+.gridAuto {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--gridMin, 200px), 1fr)
+  );
+}
+
+/* --- gap (flex + grid) */
+
+.gapTiny {
+  gap: 0.25rem;
+}
+.gapSmall {
+  gap: 0.5rem;
+}
+.gridGap,
+.gap {
+  gap: 1rem;
+}
+.gapBig {
+  gap: 2rem;
+}
+.gapBig2 {
+  gap: 4rem;
+}
+
+/* --- padding */
+
+.padNone,
+.noPad {
+  padding: 0 !important;
+}
+.noPadTop,
+.padTopNone {
+  padding-top: 0 !important;
+}
+.noPadBot,
+.padBotNone {
+  padding-bottom: 0 !important;
+}
+.noPadLeft,
+.padLeftNone {
+  padding-left: 0 !important;
+}
+.noPadRight,
+.padRightNone {
+  padding-right: 0 !important;
+}
+
+.padTiny {
+  padding: var(--marTiny) !important;
+}
+.padSmall {
+  padding: var(--marSmall) !important;
+}
+.pad {
+  padding: var(--mar) !important;
+}
+.padBig {
+  padding: var(--marBig) !important;
+}
+
+.padTopTiny {
+  padding-top: var(--marTiny) !important;
+}
+.padTopSmall {
+  padding-top: var(--marSmall) !important;
+}
+.padTop {
+  padding-top: var(--mar) !important;
+}
+.padTopBig {
+  padding-top: var(--marBig) !important;
+}
+
+.padBotTiny {
+  padding-bottom: var(--marTiny) !important;
+}
+.padBotSmall {
+  padding-bottom: var(--marSmall) !important;
+}
+.padBot {
+  padding-bottom: var(--mar) !important;
+}
+.padBotBig {
+  padding-bottom: var(--marBig) !important;
+}
+
+.padLeftTiny {
+  padding-left: var(--marTiny) !important;
+}
+.padLeftSmall {
+  padding-left: var(--marSmall) !important;
+}
+.padLeft {
+  padding-left: var(--mar) !important;
+}
+.padLeftBig {
+  padding-left: var(--marBig) !important;
+}
+
+.padRightTiny {
+  padding-right: var(--marTiny) !important;
+}
+.padRightSmall {
+  padding-right: var(--marSmall) !important;
+}
+.padRight {
+  padding-right: var(--mar) !important;
+}
+.padRightBig {
+  padding-right: var(--marBig) !important;
+}
+
+/* left+right / top+bottom pairs */
+.padLrSmall {
+  padding-left: var(--marSmall) !important;
+  padding-right: var(--marSmall) !important;
+}
+.padLr {
+  padding-left: var(--mar) !important;
+  padding-right: var(--mar) !important;
+}
+.padTbSmall {
+  padding-top: var(--marSmall) !important;
+  padding-bottom: var(--marSmall) !important;
+}
+.padTb {
+  padding-top: var(--mar) !important;
+  padding-bottom: var(--mar) !important;
+}
+
+/* --- margin */
+
+.noMar,
+.marNone {
+  margin: 0 !important;
+}
+.noMarTop,
+.marTopNone {
+  margin-top: 0 !important;
+}
+.noMarBot,
+.marBotNone {
+  margin-bottom: 0 !important;
+}
+.noMarLeft,
+.marLeftNone {
+  margin-left: 0 !important;
+}
+.noMarRight,
+.marRightNone {
+  margin-right: 0 !important;
+}
+
+.marTiny {
+  margin: var(--marTiny) !important;
+}
+.marSmall {
+  margin: var(--marSmall) !important;
+}
+.mar {
+  margin: var(--mar) !important;
+}
+.marBig {
+  margin: var(--marBig) !important;
+}
+
+.marTopTiny {
+  margin-top: var(--marTiny) !important;
+}
+.marTopSmall {
+  margin-top: var(--marSmall) !important;
+}
+.marTop {
+  margin-top: var(--mar) !important;
+}
+.marTopBig {
+  margin-top: var(--marBig) !important;
+}
+
+.marBotTiny {
+  margin-bottom: var(--marTiny) !important;
+}
+.marBotSmall {
+  margin-bottom: var(--marSmall) !important;
+}
+.marBot {
+  margin-bottom: var(--mar) !important;
+}
+.marBotBig {
+  margin-bottom: var(--marBig) !important;
+}
+
+.marLeftTiny {
+  margin-left: var(--marTiny) !important;
+}
+.marLeftSmall {
+  margin-left: var(--marSmall) !important;
+}
+.marLeft {
+  margin-left: var(--mar) !important;
+}
+.marLeftBig {
+  margin-left: var(--marBig) !important;
+}
+
+.marRightTiny {
+  margin-right: var(--marTiny) !important;
+}
+.marRightSmall {
+  margin-right: var(--marSmall) !important;
+}
+.marRight {
+  margin-right: var(--mar) !important;
+}
+.marRightBig {
+  margin-right: var(--marBig) !important;
+}
+
+.marAuto {
+  margin: auto !important;
+}
+.marginAuto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* --- position & layering */
+
+.relative {
+  position: relative;
+}
+.absolute {
+  position: absolute;
+}
+.fixed {
+  position: fixed;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+}
+
+.z0 {
+  z-index: 0;
+}
+.z1 {
+  z-index: 1;
+}
+.z2 {
+  z-index: 2;
+}
+.z3 {
+  z-index: 3;
+}
+.z4 {
+  z-index: 4;
+}
+.z5 {
+  z-index: 5;
+}
+
+/* --- overflow & scroll */
+
+.noOverflow,
+.overflowHidden {
+  overflow: hidden;
+}
+.scroll {
+  overflow-y: scroll;
+}
+.hideScrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* --- interaction */
+
+*:disabled,
+.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+.notAllowed {
+  cursor: not-allowed;
+}
+.pointer {
+  cursor: pointer;
+}
+.noPointer {
+  pointer-events: none;
+}
+.pointerAuto {
+  pointer-events: auto;
+}
+.selectable {
+  user-select: text;
+}
+
+/* --- opacity & visibility */
+
+.o1 {
+  opacity: 0.1;
+}
+.o2 {
+  opacity: 0.2;
+}
+.o3 {
+  opacity: 0.3;
+}
+.o4 {
+  opacity: 0.4;
+}
+.o5 {
+  opacity: 0.5;
+}
+.o6 {
+  opacity: 0.6;
+}
+.o7 {
+  opacity: 0.7;
+}
+.o8 {
+  opacity: 0.8;
+}
+.o9 {
+  opacity: 0.9;
+}
+
+.fade {
+  opacity: 0.6;
+}
+.fade2,
+.sub.fade {
+  opacity: 0.4;
+}
+
+.invisible {
+  opacity: 0;
+  pointer-events: none;
+}
+.displayNone {
+  display: none !important;
+}
+
+/* --- responsive */
+
+.mobileHide {
+  @media (max-width: 768px) {
+    display: none !important;
+  }
+}
+.mobileOnly {
+  @media (min-width: 769px) {
+    display: none !important;
+  }
+}
+
+/* ============================================================ */
+/* 7. TRANSITIONS */
+/* ============================================================ */
+
+/* --- utility */
+
+.transition {
+  transition: all 0.2s ease-in-out;
+}
+.transitionSlow {
+  transition: all 0.5s ease-in-out;
+}
+.transitionSlow2 {
+  transition: all 1s ease-in-out;
+}
+.noTransition,
+.transitionNone {
+  transition: all 0s !important;
+}
+
+/* --- vue <Transition> names (kebab-case required by vue) */
+
+.page-enter-active {
+  transition: all 0.3s;
+}
+.page-leave-active {
+  opacity: 0;
+  transition: all 0s;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s;
+}
+.fade-enter,
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.move-move,
+.move-enter-active,
+.move-leave-active {
+  transition: all 0.3s ease;
+}
+.move-enter-from,
+.move-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
+.move-leave-active {
+  position: absolute;
+}
