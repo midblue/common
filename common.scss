@@ -113,9 +113,8 @@ html {
   text-wrap: pretty;
 }
 
-a,
-a:active,
-a:visited {
+// * :where() = zero specificity, so classes like .button can still set link colors (a:visited would otherwise beat them)
+:where(a, a:active, a:visited) {
   color: inherit;
   text-decoration: none;
 }
