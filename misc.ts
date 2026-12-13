@@ -36,6 +36,26 @@ export function arrayWithSwap<T>(
   return copy
 }
 
+// * copy of arr with the item at `from` moved to `to` (the items between shift over to fill). original untouched.
+// * same array back if either index is out of range.
+export function arrayWithMove<T>(
+  arr: T[],
+  from: number,
+  to: number,
+): T[] {
+  if (
+    from === to ||
+    from < 0 ||
+    to < 0 ||
+    from >= arr.length ||
+    to >= arr.length
+  )
+    return arr
+  const copy = [...arr]
+  copy.splice(to, 0, copy.splice(from, 1)[0]!)
+  return copy
+}
+
 export const numberTracker = ({
   initialValue,
   trackCount = 3,
