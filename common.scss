@@ -567,10 +567,17 @@ select {
 .breakWord {
   word-break: break-word;
 }
+// * one line of text, cut off with "…" when it doesn't fit. block so overflow applies; min-width: 0 so it can
+// * shrink inside flex rows (its flex parents may need .minWidthNone too). padding/margin pair keeps descenders unclipped.
 .ellipsis {
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
+  max-width: 100%; // * caps it even when the parent doesn't stretch it (e.g. align-items: flex-start)
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
 }
 
 /* --- backgrounds & blending */
@@ -711,6 +718,10 @@ select {
 }
 .flexShrink {
   flex-shrink: 1;
+}
+// * flex items won't shrink below their content by default; this lets them (e.g. so .ellipsis inside can kick in)
+.minWidthNone {
+  min-width: 0;
 }
 
 /* --- grid */

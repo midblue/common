@@ -13,6 +13,27 @@ export function arrayMove(
   arr.splice(newIndex, 0, arr.splice(oldIndex, 1)[0])
 }
 
+// * copy of arr with the items at a and b swapped (the original is untouched, so Vue etc. see a new array).
+// * same array back if either index is out of range.
+export function arrayWithSwap<T>(
+  arr: T[],
+  a: number,
+  b: number,
+): T[] {
+  if (
+    a === b ||
+    a < 0 ||
+    b < 0 ||
+    a >= arr.length ||
+    b >= arr.length
+  )
+    return arr
+  const copy = [...arr]
+  copy[a] = arr[b]!
+  copy[b] = arr[a]!
+  return copy
+}
+
 export const numberTracker = ({
   initialValue,
   trackCount = 3,
