@@ -1,3 +1,5 @@
+import { error } from './log'
+
 export function arrayMove(
   arr: any[],
   oldIndex: number,
@@ -90,10 +92,7 @@ export function groupBy<
           : [keyOrArrayOfKeys]
         if (!keys.length) return acc
         if (typeof keys[0] !== `string`) {
-          log(
-            `red`,
-            `groupBy: keyProperty must be a string`,
-          )
+          error(`groupBy: keyProperty must be a string`)
           return acc
         }
         keys.forEach((key) => {
