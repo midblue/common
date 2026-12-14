@@ -57,7 +57,7 @@
   /* --- spacing */
   --pagePadLr: 2.5rem;
   --pagePadTb: 2.5rem;
-  --pageMaxWidth: 450px;
+  --pageMaxWidth: 1200px;
 
   --marTiny: 0.5em;
   --marSmall: 1em;
@@ -169,7 +169,12 @@ h4,
 .page {
   position: relative;
   padding: var(--pagePadTb)
-    calc(max(var(--pagePadLr), (100vw - var(--pageMaxWidth)) / 2));
+    calc(
+      max(
+        var(--pagePadLr),
+        (100vw - var(--pageMaxWidth)) / 2
+      )
+    );
 }
 
 /* ============================================================ */
@@ -342,21 +347,33 @@ button,
     border-top-right-radius: var(--borderRadius) !important;
 
     & > :first-child {
-      border-top-left-radius: var(--borderRadius) !important;
+      border-top-left-radius: var(
+        --borderRadius
+      ) !important;
     }
     & > :last-child {
-      border-top-right-radius: var(--borderRadius) !important;
+      border-top-right-radius: var(
+        --borderRadius
+      ) !important;
     }
   }
   & > :last-child {
-    border-bottom-left-radius: var(--borderRadius) !important;
-    border-bottom-right-radius: var(--borderRadius) !important;
+    border-bottom-left-radius: var(
+      --borderRadius
+    ) !important;
+    border-bottom-right-radius: var(
+      --borderRadius
+    ) !important;
 
     & > :first-child {
-      border-bottom-left-radius: var(--borderRadius) !important;
+      border-bottom-left-radius: var(
+        --borderRadius
+      ) !important;
     }
     & > :last-child {
-      border-bottom-right-radius: var(--borderRadius) !important;
+      border-bottom-right-radius: var(
+        --borderRadius
+      ) !important;
     }
   }
 }
@@ -577,6 +594,29 @@ select {
   max-width: 100%; // * caps it even when the parent doesn't stretch it (e.g. align-items: flex-start)
   padding-bottom: 0.15em;
   margin-bottom: -0.15em;
+}
+// * multi-line versions: wraps normally, then cuts off with "…" after 2/3/4 lines.
+// * (no descender padding trick here: it would reveal the top of the next hidden line.)
+.ellipsis2,
+.ellipsis3,
+.ellipsis4 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+.ellipsis2 {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.ellipsis3 {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.ellipsis4 {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
 
 /* --- backgrounds & blending */
