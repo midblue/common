@@ -1,3 +1,5 @@
+import { msToTimeString } from './text'
+
 export const numberTracker = ({
   initialValue,
   trackCount = 3,
@@ -39,3 +41,11 @@ export const numberTracker = ({
   }
 }
 
+/** How long ago a date was, e.g. "3d ago". Takes a Date, ISO string or ms timestamp, and msToTimeString's options. */
+export function dateToTimeAgoString(
+  date: Date | string | number,
+  options?: Parameters<typeof msToTimeString>[1],
+): string {
+  const ms = Date.now() - new Date(date).getTime()
+  return `${msToTimeString(ms, options)} ago`
+}
