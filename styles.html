@@ -1,0 +1,2228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>common.scss</title>
+
+    <!-- common.scss, compiled. This is a snapshot: to refresh, replace the contents of this tag with the output of
+     pnpm dlx sass --style=compressed common.scss -->
+    <style id="commonCss">
+      :root {
+        --h: 233;
+        --sMult: 1;
+        --bg: oklch(100% 0 var(--h));
+        --bg2: oklch(
+          96% calc(0.002 * var(--sMult)) var(--h)
+        );
+        --bg3: oklch(
+          92.5% calc(0.009 * var(--sMult)) var(--h)
+        );
+        --bg4: oklch(
+          85% calc(0.018 * var(--sMult)) var(--h)
+        );
+        --text: oklch(
+          22% calc(0.028 * var(--sMult)) var(--h)
+        );
+        --text2: oklch(
+          33% calc(0.041 * var(--sMult)) var(--h)
+        );
+        --text3: oklch(
+          43% calc(0.044 * var(--sMult)) var(--h)
+        );
+        --middle: color-mix(
+          in oklab,
+          var(--bg),
+          var(--text)
+        );
+        --gray: var(--middle);
+        --highlight: oklch(
+          80% calc(0.12 * min(1, var(--sMult) + 0.5))
+            var(--h)
+        );
+        --highlight2: oklch(
+          86.5% calc(0.083 * min(1, var(--sMult) + 0.5))
+            var(--h)
+        );
+        --highlight3: oklch(
+          54% calc(0.127 * min(1, var(--sMult) + 0.5))
+            var(--h)
+        );
+        --success: oklch(68% 0.22 142);
+        --warningH: 38;
+        --warning: oklch(66.5% 0.174 var(--warningH));
+        --warningL: oklch(75.5% 0.127 var(--warningH));
+        --lineHeight: 1.45;
+        --fontStack:
+          'DM Sans', 'Noto Sans JP', 'Noto Sans',
+          'Helvetica', 'Arial', 'Noto Color Emoji',
+          'Noto Emoji', 'Yu Gothic', 'YuGothic',
+          '游ゴシック', 'Hiragino Kaku Gothic ProN',
+          sans-serif;
+        --borderRadius: 6px;
+        --borderRadius2: calc(var(--borderRadius) * 2);
+        --controlHeight: 2.3rem;
+        --pagePadLr: 2.5rem;
+        --pagePadTb: 2.5rem;
+        --pageMaxWidth: 1200px;
+        --marTiny: 0.5em;
+        --marSmall: 1em;
+        --mar: 2em;
+        --marBig: 4em;
+      }
+      @media (max-width: 768px) {
+        :root {
+          --mar: 1.5em;
+          --marBig: 2em;
+        }
+      }
+      .dark {
+        color-scheme: dark;
+        --bg: oklch(
+          22% calc(0.028 * var(--sMult)) var(--h)
+        );
+        --bg2: oklch(
+          27% calc(0.032 * var(--sMult)) var(--h)
+        );
+        --bg3: oklch(
+          33% calc(0.041 * var(--sMult)) var(--h)
+        );
+        --bg4: oklch(
+          43% calc(0.044 * var(--sMult)) var(--h)
+        );
+        --text: oklch(100% 0 var(--h));
+        --text2: oklch(
+          92.5% calc(0.009 * var(--sMult)) var(--h)
+        );
+        --text3: oklch(
+          85% calc(0.018 * var(--sMult)) var(--h)
+        );
+        color: var(--text);
+        background: var(--bg);
+      }
+      .dark .primary {
+        --buttonColor: var(--bg);
+        --buttonColorHover: var(--bg);
+        --buttonColorActive: var(--bg);
+      }
+      .dark .primary2 {
+        --buttonColor: var(--text);
+        --buttonColorHover: var(--text);
+        --buttonColorActive: var(--text);
+      }
+      html {
+        font-size: 17px;
+        line-height: var(--lineHeight);
+        font-family: var(--fontStack);
+        box-sizing: border-box;
+        overscroll-behavior: none;
+        overflow-x: hidden;
+        -webkit-text-size-adjust: none;
+        text-size-adjust: none;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-font-smoothing: antialiased;
+        color: var(--text);
+        background: var(--bg);
+      }
+      body,
+      html {
+        max-width: 100%;
+        min-width: 100%;
+        margin: 0;
+        min-height: 100vh;
+      }
+      #__nuxt {
+        min-height: 100vh;
+      }
+      #__nuxt > * {
+        min-height: 100vh;
+      }
+      *,
+      *:before,
+      *:after {
+        box-sizing: border-box;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      :where(a, a:active, a:visited) {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:not(.button):hover {
+        text-decoration: underline;
+      }
+      img {
+        max-width: 100%;
+      }
+      hr {
+        border: 1px dashed var(--bg3);
+        width: 100%;
+        margin: 2em 0;
+      }
+      h1,
+      .h1 {
+        font-weight: normal;
+        font-size: 3em;
+        line-height: 1.1;
+      }
+      h2,
+      .h2 {
+        font-weight: normal;
+        font-size: 2em;
+        line-height: 1.2;
+      }
+      h3,
+      .h3 {
+        font-weight: 600;
+        font-size: 1.5em;
+        line-height: 1.3;
+      }
+      h4,
+      .h4 {
+        font-weight: 600;
+        font-size: 1.2em;
+        line-height: 1.4;
+      }
+      .page {
+        position: relative;
+        padding: var(--pagePadTb)
+          max(
+            var(--pagePadLr),
+            (100vw - var(--pageMaxWidth))/2
+          );
+      }
+      .iconify {
+        font-size: 1.4rem;
+        flex-shrink: 0;
+        flex-grow: 0;
+      }
+      .keyIcon {
+        display: inline-block;
+        border: 1px solid var(--bg3);
+        background: var(--bg2);
+        color: var(--text3);
+        text-transform: uppercase;
+        line-height: 1;
+        font-weight: 600;
+        font-size: 0.7em;
+        padding: 2px 4px 0px 4px;
+        text-align: center;
+        min-width: 16px;
+        border-radius: 4px;
+        box-shadow: 0 2px 0px var(--bg3);
+        margin-bottom: 2px;
+      }
+      button,
+      .button {
+        --buttonBg: var(--bg2);
+        --buttonBgHover: var(--bg3);
+        --buttonBgActive: var(--bg);
+        --buttonColor: var(--text);
+        --buttonColorHover: var(--text);
+        --buttonColorActive: var(--bg);
+        --buttonRadius: var(--borderRadius);
+        display: inline-block;
+        font-family: inherit;
+        font-size: 1rem;
+        line-height: 1;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+        margin: 0;
+        padding: 1em 2em;
+        border-radius: var(--buttonRadius);
+        box-shadow: inset 0 0 0 1px var(--bg3);
+        background: var(--buttonBg);
+        color: var(--buttonColor);
+      }
+      button:hover,
+      .button:hover {
+        background: var(--buttonBgHover);
+        color: var(--buttonColorHover);
+      }
+      button > .iconify,
+      .button > .iconify {
+        vertical-align: calc(0.35rem - 0.25em);
+        margin-top: -0.25em;
+        margin-bottom: -0.25em;
+      }
+      button.primary,
+      .button.primary {
+        --buttonBg: var(--highlight);
+        --buttonBgHover: var(--highlight2);
+        --buttonBgActive: var(--highlight);
+        --buttonColor: var(--text);
+        --buttonColorHover: var(--text);
+        --buttonColorActive: var(--text);
+        box-shadow: 0 0 0 1px var(--buttonBgActive);
+      }
+      button.primary:hover,
+      .button.primary:hover {
+        background: var(--buttonBgHover);
+      }
+      button.primary2,
+      .button.primary2 {
+        --buttonBg: var(--highlight3);
+        --buttonBgHover: var(--highlight);
+        --buttonBgActive: var(--highlight3);
+        --buttonColor: var(--bg);
+        --buttonColorHover: var(--bg);
+        --buttonColorActive: var(--bg);
+        box-shadow: none;
+      }
+      button.primary2:hover,
+      .button.primary2:hover {
+        background: var(--buttonBgHover);
+      }
+      button.invert,
+      .button.invert {
+        --buttonBg: var(--text);
+        --buttonBgHover: var(--text2);
+        --buttonBgActive: var(--text);
+        --buttonColor: var(--bg);
+        --buttonColorHover: var(--bg);
+        --buttonColorActive: var(--bg);
+        box-shadow: none;
+      }
+      button.secondary,
+      .button.secondary {
+        --buttonBg: transparent;
+        --buttonBgHover: var(--bg2);
+        --buttonBgActive: var(--bg3);
+        --buttonColorActive: var(--text);
+        box-shadow: inset 0 0 0 1px var(--bg4);
+      }
+      button.big,
+      .button.big {
+        --buttonRadius: var(--borderRadius2);
+        font-size: 1em !important;
+        padding: 2em 4em;
+      }
+      button.small,
+      .button.small {
+        font-size: 1em !important;
+        padding: 0.5em 1em;
+      }
+      button.tiny,
+      .button.tiny {
+        font-size: 0.8em !important;
+        line-height: inherit;
+        text-box: trim-both cap alphabetic;
+        padding: 0.38em 0.6em;
+        white-space: nowrap;
+      }
+      button.tiny > .iconify,
+      .button.tiny > .iconify {
+        font-size: 1em;
+        vertical-align: calc(0.5cap - 0.25em);
+      }
+      button.icon,
+      .button.icon {
+        --buttonRadius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 3rem;
+        height: 3rem;
+        padding: 0;
+        font-size: 1.5rem !important;
+        vertical-align: middle;
+      }
+      button.icon.big,
+      .button.icon.big {
+        width: 5.3rem;
+        height: 5.3rem;
+        font-size: 2.5rem !important;
+      }
+      button.icon.big > .iconify,
+      .button.icon.big > .iconify {
+        font-size: 1em;
+      }
+      button.icon.small,
+      button.icon.tiny,
+      .button.icon.small,
+      .button.icon.tiny {
+        width: 1lh;
+        height: 1lh;
+        padding: 0;
+        text-box: normal;
+        font-size: 1em !important;
+        line-height: inherit;
+        vertical-align: top;
+      }
+      button.icon.small > .iconify,
+      button.icon.tiny > .iconify,
+      .button.icon.small > .iconify,
+      .button.icon.tiny > .iconify {
+        font-size: 1em;
+      }
+      .buttonRow {
+        display: flex;
+        align-items: stretch;
+      }
+      .buttonRow > * {
+        margin-left: 0;
+        margin-right: 0;
+        border-radius: 0;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .buttonRow > :first-child {
+        border-top-left-radius: var(--borderRadius);
+        border-bottom-left-radius: var(--borderRadius);
+      }
+      .buttonRow > :last-child {
+        border-top-right-radius: var(--borderRadius);
+        border-bottom-right-radius: var(--borderRadius);
+      }
+      .buttonColumn {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .buttonColumn > * {
+        margin-left: 0;
+        margin-right: 0;
+        flex-grow: 1;
+        margin-bottom: 0;
+      }
+      .buttonColumn > *,
+      .buttonColumn > * > * {
+        border-radius: 0 !important;
+      }
+      .buttonColumn > :first-child {
+        border-top-left-radius: var(
+          --borderRadius
+        ) !important;
+        border-top-right-radius: var(
+          --borderRadius
+        ) !important;
+      }
+      .buttonColumn > :first-child > :first-child {
+        border-top-left-radius: var(
+          --borderRadius
+        ) !important;
+      }
+      .buttonColumn > :first-child > :last-child {
+        border-top-right-radius: var(
+          --borderRadius
+        ) !important;
+      }
+      .buttonColumn > :last-child {
+        border-bottom-left-radius: var(
+          --borderRadius
+        ) !important;
+        border-bottom-right-radius: var(
+          --borderRadius
+        ) !important;
+      }
+      .buttonColumn > :last-child > :first-child {
+        border-bottom-left-radius: var(
+          --borderRadius
+        ) !important;
+      }
+      .buttonColumn > :last-child > :last-child {
+        border-bottom-right-radius: var(
+          --borderRadius
+        ) !important;
+      }
+      input,
+      textarea,
+      select {
+        display: block;
+        width: 100%;
+        font-family: inherit;
+        font-size: 1rem;
+        border: none;
+        background: var(--bg2);
+        box-shadow: inset 0 0 0 1px var(--bg3);
+        color: var(--text);
+        padding: 0.5em 1em;
+        border-radius: var(--borderRadius);
+        margin: 0.5em 0;
+      }
+      input,
+      select {
+        height: var(--controlHeight);
+      }
+      input[type='file'] {
+        height: auto;
+      }
+      select option {
+        background: var(--bg2);
+      }
+      input[type='range'] {
+        --trackHeight: 0.25rem;
+        --thumbWidth: 1.2rem;
+        -webkit-appearance: none;
+        appearance: none;
+        padding: 0;
+        vertical-align: middle;
+        background: none;
+        box-shadow: none;
+        cursor: pointer;
+      }
+      input[type='range']::-webkit-slider-runnable-track {
+        height: var(--trackHeight);
+        border-radius: var(--trackHeight);
+        background: var(--bg4);
+      }
+      input[type='range']::-moz-range-track {
+        height: var(--trackHeight);
+        border-radius: var(--trackHeight);
+        background: var(--bg4);
+      }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: var(--thumbWidth);
+        height: var(--controlHeight);
+        margin-top: calc(
+          (var(--trackHeight) - var(--controlHeight)) / 2
+        );
+        border: none;
+        border-radius: var(--borderRadius);
+        background: var(--highlight);
+      }
+      input[type='range']::-moz-range-thumb {
+        width: var(--thumbWidth);
+        height: var(--controlHeight);
+        border: none;
+        border-radius: var(--borderRadius);
+        background: var(--highlight);
+      }
+      input[type='checkbox'] {
+        --knobGap: 0.25rem;
+        --knobSize: calc(
+          var(--controlHeight) - var(--knobGap) * 2
+        );
+        -webkit-appearance: none;
+        appearance: none;
+        display: inline-grid;
+        place-content: center start;
+        flex-shrink: 0;
+        width: calc(var(--controlHeight) * 1.75);
+        height: var(--controlHeight);
+        padding: 0 var(--knobGap);
+        vertical-align: middle;
+        cursor: pointer;
+        background: var(--bg4);
+        box-shadow: none;
+        transition: background 0.15s;
+      }
+      input[type='checkbox']::after {
+        content: '';
+        width: var(--knobSize);
+        height: var(--knobSize);
+        border-radius: calc(
+          var(--borderRadius) - var(--knobGap) / 2
+        );
+        background: var(--bg);
+        transition: transform 0.15s;
+      }
+      input[type='checkbox']:checked {
+        background: var(--highlight);
+      }
+      input[type='checkbox']:checked::after {
+        transform: translateX(
+          calc(var(--controlHeight) * 0.75)
+        );
+      }
+      button:focus-visible,
+      .button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--highlight);
+        outline-offset: 2px;
+      }
+      .warning {
+        color: var(--warningL);
+        font-weight: 500;
+      }
+      .success {
+        color: var(--success);
+        font-weight: 500;
+      }
+      .highlight {
+        color: var(--highlight);
+      }
+      .hoverHighlight:hover {
+        color: var(--highlight);
+      }
+      .text2 {
+        color: var(--text2);
+      }
+      .text3 {
+        color: var(--text3);
+      }
+      .sub {
+        font-size: 0.9em;
+        opacity: 0.6;
+        line-height: 1.2;
+      }
+      .small {
+        font-size: 0.8em;
+        line-height: 1.2;
+      }
+      .small2 {
+        font-size: 0.65em;
+        line-height: 1.2;
+      }
+      .medium {
+        font-size: 0.9em;
+      }
+      .big {
+        font-size: 1.5em;
+        line-height: 1.3;
+      }
+      .bold {
+        font-weight: 700;
+      }
+      .black {
+        font-weight: 900;
+      }
+      .normal {
+        font-weight: normal !important;
+      }
+      .uppercase,
+      .caps {
+        text-transform: uppercase;
+      }
+      .smallCaps {
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.8em;
+      }
+      .underline {
+        text-decoration: underline;
+      }
+      .strikethrough {
+        text-decoration: line-through;
+      }
+      .textCenter {
+        text-align: center !important;
+      }
+      .textRight {
+        text-align: right !important;
+      }
+      .textLeft {
+        text-align: left !important;
+      }
+      .pre {
+        white-space: pre-wrap;
+      }
+      .noWrap {
+        white-space: nowrap;
+        flex-wrap: nowrap;
+      }
+      .breakWord {
+        word-break: break-word;
+      }
+      .ellipsis {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+        max-width: 100%;
+        padding-bottom: 0.15em;
+        margin-bottom: -0.15em;
+      }
+      .ellipsis2,
+      .ellipsis3,
+      .ellipsis4 {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        white-space: normal;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .ellipsis2 {
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+      }
+      .ellipsis3 {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+      }
+      .ellipsis4 {
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+      }
+      .bg {
+        background: var(--bg);
+      }
+      .bg2 {
+        background: var(--bg2);
+      }
+      .bg3 {
+        background: var(--bg3);
+      }
+      .noBg {
+        background: none !important;
+      }
+      .screen {
+        mix-blend-mode: screen;
+      }
+      .multiply {
+        mix-blend-mode: multiply;
+      }
+      .overlay {
+        mix-blend-mode: overlay;
+      }
+      .darken {
+        mix-blend-mode: darken;
+      }
+      .lighten {
+        mix-blend-mode: lighten;
+      }
+      .colorDodge {
+        mix-blend-mode: color-dodge;
+      }
+      .colorBurn {
+        mix-blend-mode: color-burn;
+      }
+      .hardLight {
+        mix-blend-mode: hard-light;
+      }
+      .softLight {
+        mix-blend-mode: soft-light;
+      }
+      .difference {
+        mix-blend-mode: difference;
+      }
+      .exclusion {
+        mix-blend-mode: exclusion;
+      }
+      .hue {
+        mix-blend-mode: hue;
+      }
+      .saturation {
+        mix-blend-mode: saturation;
+      }
+      .color {
+        mix-blend-mode: color;
+      }
+      .luminosity {
+        mix-blend-mode: luminosity;
+      }
+      .borderRadius {
+        border-radius: var(--borderRadius);
+      }
+      .borderRadius2 {
+        border-radius: var(--borderRadius2);
+      }
+      .noBorderRadius {
+        border-radius: 0 !important;
+      }
+      .rounded {
+        border-radius: var(--borderRadius);
+        overflow: hidden;
+      }
+      .fullWidth {
+        width: 100%;
+      }
+      .fullHeight {
+        min-height: 100%;
+        height: 100%;
+      }
+      .pageHeight {
+        min-height: 100vh;
+      }
+      .block {
+        display: block;
+      }
+      .inline,
+      .inlineBlock {
+        display: inline-block;
+      }
+      .flex {
+        display: flex !important;
+      }
+      .flexWrap {
+        display: flex !important;
+        flex-wrap: wrap;
+      }
+      .flexRow {
+        display: flex !important;
+        flex-direction: row;
+      }
+      .flexColumn {
+        display: flex !important;
+        flex-direction: column;
+      }
+      .flexCenter {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+      }
+      .flexVerticalCenter,
+      .flexVertCenter {
+        display: flex !important;
+        align-items: center;
+      }
+      .flexHorizontalCenter,
+      .flexHorizCenter {
+        display: flex !important;
+        justify-content: center;
+      }
+      .flexBetween {
+        display: flex !important;
+        justify-content: space-between;
+      }
+      .flexStretch {
+        display: flex !important;
+        align-items: stretch;
+        justify-content: stretch;
+      }
+      .flexStretch > * {
+        flex-grow: 1;
+      }
+      .flexEnd {
+        display: flex !important;
+        justify-content: flex-end;
+      }
+      .alignStart {
+        align-items: flex-start;
+      }
+      .alignEnd {
+        align-items: flex-end;
+      }
+      .alignBaseline {
+        align-items: baseline;
+      }
+      .alignSelfCenter {
+        align-self: center;
+      }
+      .noFlex,
+      .flexNone {
+        flex-grow: 0;
+        flex-shrink: 0;
+      }
+      .flexGrow {
+        flex-grow: 1;
+      }
+      .flexShrink {
+        flex-shrink: 1;
+      }
+      .minWidthNone {
+        min-width: 0;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .grid5 {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .grid6 {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .grid7 {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+      }
+      .grid8 {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+      }
+      .gridAuto {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fill,
+          minmax(var(--gridMin, 200px), 1fr)
+        );
+      }
+      .gapTiny {
+        gap: 0.25rem;
+      }
+      .gapSmall {
+        gap: 0.5rem;
+      }
+      .gridGap,
+      .gap {
+        gap: 1rem;
+      }
+      .gapBig {
+        gap: 2rem;
+      }
+      .gapBig2 {
+        gap: 4rem;
+      }
+      .padNone,
+      .noPad {
+        padding: 0 !important;
+      }
+      .noPadTop,
+      .padTopNone {
+        padding-top: 0 !important;
+      }
+      .noPadBot,
+      .padBotNone {
+        padding-bottom: 0 !important;
+      }
+      .noPadLeft,
+      .padLeftNone {
+        padding-left: 0 !important;
+      }
+      .noPadRight,
+      .padRightNone {
+        padding-right: 0 !important;
+      }
+      .padTiny {
+        padding: var(--marTiny) !important;
+      }
+      .padSmall {
+        padding: var(--marSmall) !important;
+      }
+      .pad {
+        padding: var(--mar) !important;
+      }
+      .padBig {
+        padding: var(--marBig) !important;
+      }
+      .padTopTiny {
+        padding-top: var(--marTiny) !important;
+      }
+      .padTopSmall {
+        padding-top: var(--marSmall) !important;
+      }
+      .padTop {
+        padding-top: var(--mar) !important;
+      }
+      .padTopBig {
+        padding-top: var(--marBig) !important;
+      }
+      .padBotTiny {
+        padding-bottom: var(--marTiny) !important;
+      }
+      .padBotSmall {
+        padding-bottom: var(--marSmall) !important;
+      }
+      .padBot {
+        padding-bottom: var(--mar) !important;
+      }
+      .padBotBig {
+        padding-bottom: var(--marBig) !important;
+      }
+      .padLeftTiny {
+        padding-left: var(--marTiny) !important;
+      }
+      .padLeftSmall {
+        padding-left: var(--marSmall) !important;
+      }
+      .padLeft {
+        padding-left: var(--mar) !important;
+      }
+      .padLeftBig {
+        padding-left: var(--marBig) !important;
+      }
+      .padRightTiny {
+        padding-right: var(--marTiny) !important;
+      }
+      .padRightSmall {
+        padding-right: var(--marSmall) !important;
+      }
+      .padRight {
+        padding-right: var(--mar) !important;
+      }
+      .padRightBig {
+        padding-right: var(--marBig) !important;
+      }
+      .padLrSmall {
+        padding-left: var(--marSmall) !important;
+        padding-right: var(--marSmall) !important;
+      }
+      .padLr {
+        padding-left: var(--mar) !important;
+        padding-right: var(--mar) !important;
+      }
+      .padTbSmall {
+        padding-top: var(--marSmall) !important;
+        padding-bottom: var(--marSmall) !important;
+      }
+      .padTb {
+        padding-top: var(--mar) !important;
+        padding-bottom: var(--mar) !important;
+      }
+      .noMar,
+      .marNone {
+        margin: 0 !important;
+      }
+      .noMarTop,
+      .marTopNone {
+        margin-top: 0 !important;
+      }
+      .noMarBot,
+      .marBotNone {
+        margin-bottom: 0 !important;
+      }
+      .noMarLeft,
+      .marLeftNone {
+        margin-left: 0 !important;
+      }
+      .noMarRight,
+      .marRightNone {
+        margin-right: 0 !important;
+      }
+      .marTiny {
+        margin: var(--marTiny) !important;
+      }
+      .marSmall {
+        margin: var(--marSmall) !important;
+      }
+      .mar {
+        margin: var(--mar) !important;
+      }
+      .marBig {
+        margin: var(--marBig) !important;
+      }
+      .marTopTiny {
+        margin-top: var(--marTiny) !important;
+      }
+      .marTopSmall {
+        margin-top: var(--marSmall) !important;
+      }
+      .marTop {
+        margin-top: var(--mar) !important;
+      }
+      .marTopBig {
+        margin-top: var(--marBig) !important;
+      }
+      .marBotTiny {
+        margin-bottom: var(--marTiny) !important;
+      }
+      .marBotSmall {
+        margin-bottom: var(--marSmall) !important;
+      }
+      .marBot {
+        margin-bottom: var(--mar) !important;
+      }
+      .marBotBig {
+        margin-bottom: var(--marBig) !important;
+      }
+      .marLeftTiny {
+        margin-left: var(--marTiny) !important;
+      }
+      .marLeftSmall {
+        margin-left: var(--marSmall) !important;
+      }
+      .marLeft {
+        margin-left: var(--mar) !important;
+      }
+      .marLeftBig {
+        margin-left: var(--marBig) !important;
+      }
+      .marRightTiny {
+        margin-right: var(--marTiny) !important;
+      }
+      .marRightSmall {
+        margin-right: var(--marSmall) !important;
+      }
+      .marRight {
+        margin-right: var(--mar) !important;
+      }
+      .marRightBig {
+        margin-right: var(--marBig) !important;
+      }
+      .marAuto {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+      .relative {
+        position: relative;
+      }
+      .absolute {
+        position: absolute;
+      }
+      .fixed {
+        position: fixed;
+      }
+      .sticky {
+        position: sticky;
+        top: 0;
+      }
+      .z0 {
+        z-index: 0;
+      }
+      .z1 {
+        z-index: 1;
+      }
+      .z2 {
+        z-index: 2;
+      }
+      .z3 {
+        z-index: 3;
+      }
+      .z4 {
+        z-index: 4;
+      }
+      .z5 {
+        z-index: 5;
+      }
+      .noOverflow,
+      .overflowHidden {
+        overflow: hidden;
+      }
+      .scroll {
+        overflow-y: scroll;
+      }
+      .hideScrollbar {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .hideScrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      *:disabled,
+      .disabled {
+        opacity: 0.3;
+        pointer-events: none;
+        cursor: not-allowed;
+      }
+      .notAllowed {
+        cursor: not-allowed;
+      }
+      .pointer {
+        cursor: pointer;
+      }
+      .noPointer {
+        pointer-events: none;
+      }
+      .pointerAuto {
+        pointer-events: auto;
+      }
+      .noSelect,
+      .selectNone {
+        user-select: none;
+      }
+      .selectable {
+        user-select: text;
+      }
+      .o1 {
+        opacity: 0.1;
+      }
+      .o2 {
+        opacity: 0.2;
+      }
+      .o3 {
+        opacity: 0.3;
+      }
+      .o4 {
+        opacity: 0.4;
+      }
+      .o5 {
+        opacity: 0.5;
+      }
+      .o6 {
+        opacity: 0.6;
+      }
+      .o7 {
+        opacity: 0.7;
+      }
+      .o8 {
+        opacity: 0.8;
+      }
+      .o9 {
+        opacity: 0.9;
+      }
+      .fade {
+        opacity: 0.6;
+      }
+      .fade2,
+      .sub.fade {
+        opacity: 0.4;
+      }
+      .invisible {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .displayNone {
+        display: none !important;
+      }
+      @media (max-width: 768px) {
+        .mobileHide,
+        .desktopOnly {
+          display: none !important;
+        }
+      }
+      @media (min-width: 769px) {
+        .mobileOnly,
+        .desktopHide {
+          display: none !important;
+        }
+      }
+      .transition {
+        transition: all 0.2s ease-in-out;
+      }
+      .transitionSlow {
+        transition: all 0.5s ease-in-out;
+      }
+      .transitionSlow2 {
+        transition: all 1s ease-in-out;
+      }
+      .noTransition,
+      .transitionNone {
+        transition: all 0s !important;
+      }
+      .page-enter-active {
+        transition: all 0.3s;
+      }
+      .page-leave-active {
+        opacity: 0;
+        transition: all 0s;
+      }
+      .page-enter-from,
+      .page-leave-to {
+        opacity: 0;
+      }
+      .fade-enter-active,
+      .fade-leave-active {
+        transition: opacity 0.2s;
+      }
+      .fade-enter,
+      .fade-enter-from,
+      .fade-leave-to {
+        opacity: 0;
+      }
+      .move-move,
+      .move-enter-active,
+      .move-leave-active {
+        transition: all 0.3s ease;
+      }
+      .move-enter-from,
+      .move-leave-to {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      .move-leave-active {
+        position: absolute;
+      }
+    </style>
+
+    <!-- styles for this page only -->
+    <style>
+      section {
+        margin-top: 3rem;
+      }
+      section > h2 {
+        border-bottom: 1px solid var(--text);
+        margin-bottom: 1rem;
+      }
+      section > h4 {
+        margin: 1.5rem 0 0.5rem;
+      }
+      code {
+        font-size: 0.75rem;
+        line-height: 1.3;
+        display: block;
+        margin-bottom: 0.3rem;
+        overflow-wrap: anywhere;
+      }
+      .demos {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(
+          auto-fill,
+          minmax(var(--demoMin, 170px), 1fr)
+        );
+      }
+      .demos > div {
+        min-width: 0;
+      }
+      /* :where() = zero specificity, so the class being demoed always wins */
+      :where(.box) {
+        background: var(--highlight);
+        min-width: 1.2em;
+        min-height: 1.2em;
+        padding: 0 0.3em;
+        font-size: 0.8rem;
+      }
+      .stage {
+        background: var(--bg3);
+      }
+      .slide .box {
+        width: 3em;
+      }
+      .slide:hover .box {
+        transform: translateX(5em);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>common.scss</h1>
+      <p class="sub marTopTiny">
+        Every variable, element style and class. Labels are
+        the class names; names on one label separated by a
+        space are aliases.
+      </p>
+      <label
+        class="flexVerticalCenter gapSmall marTopSmall"
+      >
+        <input
+          type="checkbox"
+          onchange="
+            document.documentElement.classList.toggle(
+              'dark',
+              this.checked,
+            )
+          "
+        />
+        .dark on &lt;html&gt;
+      </label>
+      <nav id="nav" class="flexWrap gap marTopSmall"></nav>
+
+      <section>
+        <h2>1. Variables</h2>
+        <div class="grid2 gap">
+          <label
+            ><code>--h: <span id="hValue"></span></code
+            ><input type="range" id="h" min="0" max="360"
+          /></label>
+          <label
+            ><code
+              >--sMult: <span id="sMultValue"></span></code
+            ><input
+              type="range"
+              id="sMult"
+              min="0"
+              max="2"
+              step="0.05"
+          /></label>
+        </div>
+        <div
+          id="colors"
+          class="demos"
+          style="--demoMin: 120px"
+        ></div>
+        <div
+          id="otherVars"
+          class="demos marTopSmall"
+          style="--demoMin: 260px"
+        ></div>
+        <h4>.dark</h4>
+        <div class="demos" style="--demoMin: 320px">
+          <div>
+            <code>.dark on just one element</code>
+            <div class="dark padSmall">
+              <p>
+                Text, <span class="text2">.text2</span>,
+                <span class="text3">.text3</span>,
+                <span class="highlight">.highlight</span>
+              </p>
+              <input placeholder="placeholder" />
+              <button class="small">Button</button>
+              <button class="small primary">Primary</button>
+              <button class="small primary2">
+                Primary2
+              </button>
+              <button class="small secondary">
+                Secondary
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Base</h2>
+        <div class="demos">
+          <div>
+            <code>a</code
+            ><a href="#">link, underlined on hover</a>
+          </div>
+          <div>
+            <code>hr</code>
+            <hr />
+          </div>
+          <div>
+            <code>img (max-width: 100%)</code
+            ><img
+              alt="wide placeholder"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='200'%3E%3Crect width='900' height='200' fill='%23999'/%3E%3Cpath d='M0 0L900 200M900 0L0 200' stroke='white' stroke-width='4'/%3E%3C/svg%3E"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. Headings</h2>
+        <div class="grid2 gap">
+          <div>
+            <code>h1 – h4 elements</code>
+            <h1>Heading 1</h1>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <h4>Heading 4</h4>
+          </div>
+          <div>
+            <code>.h1 – .h4 on a div</code>
+            <div class="h1">Heading 1</div>
+            <div class="h2">Heading 2</div>
+            <div class="h3">Heading 3</div>
+            <div class="h4">Heading 4</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>4. Page layout</h2>
+        <p>
+          <code>.page</code>Wraps this whole document: side
+          padding of at least --pagePadLr, content capped at
+          --pageMaxWidth.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Components</h2>
+
+        <h4>Icons</h4>
+        <div class="demos">
+          <div>
+            <code>.iconify</code
+            ><svg
+              class="iconify"
+              width="1em"
+              height="1em"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 3" />
+            </svg>
+          </div>
+          <div>
+            <code>.keyIcon</code
+            ><span class="keyIcon">shift</span>
+            <span class="keyIcon">k</span>
+          </div>
+        </div>
+
+        <h4>Buttons</h4>
+        <div class="demos">
+          <div>
+            <code>button</code><button>Button</button>
+          </div>
+          <div>
+            <code>a.button</code
+            ><a class="button" href="#">Link</a>
+          </div>
+          <div>
+            <code>.primary</code
+            ><button class="primary">Button</button>
+          </div>
+          <div>
+            <code>.primary2</code
+            ><button class="primary2">Button</button>
+          </div>
+          <div>
+            <code>.secondary</code
+            ><button class="secondary">Button</button>
+          </div>
+
+          <div>
+            <code>.invert</code
+            ><button class="invert">Button</button>
+          </div>
+          <div>
+            <code>:disabled</code
+            ><button disabled>Button</button>
+          </div>
+          <div>
+            <code>.iconify in a button</code
+            ><button>
+              <svg
+                class="iconify"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 3" />
+              </svg>
+              Button
+            </button>
+          </div>
+          <div>
+            <code>button.big</code
+            ><button class="big">Button</button>
+          </div>
+          <div>
+            <code>button.small</code
+            ><button class="small">Button</button>
+          </div>
+          <div>
+            <code>button.tiny</code>
+            <p>
+              Fits in a line
+              <button class="tiny">tiny</button> of text,
+              also
+              <button class="tiny">
+                <svg
+                  class="iconify"
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+                icon
+              </button>
+              with .iconify
+            </p>
+          </div>
+          <div>
+            <code>button.icon</code
+            ><button class="icon"><span>★</span></button>
+            <button class="icon" aria-label="clock">
+              <svg
+                class="iconify"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 3" />
+              </svg>
+            </button>
+          </div>
+          <div>
+            <code>button.icon.big</code
+            ><button class="icon big">
+              <span>★</span>
+            </button>
+            <button class="icon big" aria-label="clock">
+              <svg
+                class="iconify"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 3" />
+              </svg>
+            </button>
+          </div>
+          <div>
+            <code>button.icon.small</code>
+            <p>
+              Fits in a line
+              <button class="icon small">
+                <span>★</span>
+              </button>
+              of text, also
+              <button class="icon small" aria-label="clock">
+                <svg
+                  class="iconify"
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </button>
+              with .iconify
+            </p>
+          </div>
+        </div>
+
+        <h4>Button groups</h4>
+        <div class="demos" style="--demoMin: 320px">
+          <div>
+            <code>.buttonRow</code>
+            <div class="buttonRow">
+              <button>One</button
+              ><button class="primary">Two</button
+              ><button>Three</button>
+            </div>
+          </div>
+          <div>
+            <code>.buttonColumn</code>
+            <div class="buttonColumn">
+              <button>One</button
+              ><button class="primary">Two</button
+              ><button>Three</button>
+            </div>
+          </div>
+          <div>
+            <code
+              >.buttonColumn with a .buttonRow inside</code
+            >
+            <div class="buttonColumn">
+              <div class="buttonRow">
+                <button>One</button><button>Two</button>
+              </div>
+              <button class="primary">Three</button>
+            </div>
+          </div>
+        </div>
+
+        <h4>Icon button groups</h4>
+        <div class="demos">
+          <div>
+            <code>.buttonRow</code>
+            <div class="buttonRow">
+              <button class="icon"><span>★</span></button
+              ><button class="icon"><span>●</span></button
+              ><button class="icon"><span>▲</span></button>
+            </div>
+          </div>
+          <div>
+            <code>.buttonColumn</code>
+            <div class="buttonColumn">
+              <button class="icon"><span>★</span></button
+              ><button class="icon"><span>●</span></button
+              ><button class="icon"><span>▲</span></button>
+            </div>
+          </div>
+        </div>
+        <h4>
+          Form fields (tab through for :focus-visible)
+        </h4>
+        <div class="demos" style="--demoMin: 220px">
+          <label
+            ><code>input</code
+            ><input placeholder="placeholder"
+          /></label>
+          <label
+            ><code>input:disabled</code
+            ><input value="disabled" disabled
+          /></label>
+          <label
+            ><code>select</code
+            ><select>
+              <option>Option one</option>
+              <option>Option two</option>
+            </select></label
+          >
+          <label
+            ><code>textarea</code
+            ><textarea rows="2">Some text</textarea>
+          </label>
+          <label
+            ><code>input[type=range]</code
+            ><input type="range"
+          /></label>
+          <div>
+            <code>input[type=checkbox]</code
+            ><input
+              type="checkbox"
+              aria-label="unchecked"
+            />
+            <input
+              type="checkbox"
+              aria-label="checked"
+              checked
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="utilities">
+        <h2>6. Utilities</h2>
+      </section>
+
+      <section id="transitions">
+        <h2>7. Transitions</h2>
+      </section>
+    </div>
+
+    <script>
+      const root = document.documentElement
+      const $ = (id) => document.getElementById(id)
+
+      /** One labelled demo. */
+      const demo = (label, html) =>
+        `<div><code>${label}</code>${html}</div>`
+
+      /** 'noPad padNone' -> '.noPad .padNone' */
+      const dots = (names) =>
+        names
+          .split(' ')
+          .map((n) => '.' + n)
+          .join(' ')
+
+      /** Adds a titled group: one demo per entry in `names`, each drawn by `draw(names)`. */
+      function group(
+        title,
+        names,
+        draw,
+        { section = 'utilities', min = 170 } = {},
+      ) {
+        $(section).insertAdjacentHTML(
+          'beforeend',
+          `<h4>${title}</h4><div class="demos" style="--demoMin: ${min}px">` +
+            names
+              .map((n) => demo(dots(n), draw(n)))
+              .join('') +
+            `</div>`,
+        )
+      }
+
+      const boxes = (count) =>
+        Array.from(
+          { length: count },
+          (_, i) => `<div class="box">${i + 1}</div>`,
+        ).join('')
+      const lorem =
+        'The quick brown fox jumps over the lazy dog, then goes back and does it again because nobody was watching the first time around, and once more for luck.'
+
+      // * ---------- 1. variables ----------
+
+      const colorVars =
+        'bg bg2 bg3 bg4 middle gray text text2 text3 highlight highlight2 highlight3 success warning warningL'.split(
+          ' ',
+        )
+      $('colors').innerHTML = colorVars
+        .map((v) =>
+          demo(
+            '--' + v,
+            `<div style="height: 3em; background: var(--${v}); border: 1px solid var(--bg3)"></div>`,
+          ),
+        )
+        .join('')
+
+      /** A highlight-colored block, for seeing a variable at its real size. */
+      const block = (style) =>
+        `<div style="background: var(--highlight); ${style}"></div>`
+      const square = (v) =>
+        block(`width: var(--${v}); height: var(--${v})`)
+      const corner = (v) =>
+        block(
+          `width: 6em; height: 4em; border-radius: var(--${v})`,
+        )
+
+      /** The non-color variables, each with a sample drawn using that variable. */
+      const otherVars = {
+        marTiny: square,
+        marSmall: square,
+        mar: square,
+        marBig: square,
+        controlHeight: (v) =>
+          block(`width: 6em; height: var(--${v})`),
+        borderRadius: corner,
+        borderRadius2: corner,
+        pagePadLr: (v) =>
+          block(`width: var(--${v}); height: 4em`),
+        pagePadTb: (v) =>
+          block(`width: 6em; height: var(--${v})`),
+        warningH: (v) =>
+          block(
+            `width: 6em; height: 4em; background: oklch(66.5% 0.22 var(--${v}))`,
+          ),
+        lineHeight: (v) =>
+          `<div class="bg2" style="line-height: var(--${v})">Three lines of text,<br>to show the space<br>between them.</div>`,
+        fontStack: (v) =>
+          `<div style="font-family: var(--${v})">The quick brown fox 0123456789<br>いろはにほへと 日本語 😀</div>`,
+        // * full row, and scrolls if the window is narrower than the variable
+        pageMaxWidth: (v) =>
+          `<div style="overflow-x: auto">${block(`width: var(--${v}); height: 1em`)}</div>`,
+      }
+      $('otherVars').innerHTML = Object.entries(otherVars)
+        .map(([v, draw]) => {
+          const value = getComputedStyle(
+            root,
+          ).getPropertyValue('--' + v)
+          return `<div style="${v === 'pageMaxWidth' ? 'grid-column: 1 / -1' : ''}"><code>--${v}</code><div class="small marBotTiny">${value}</div>${draw(v)}</div>`
+        })
+        .join('')
+
+      // * sliders start at whatever common.scss sets
+      for (const id of ['h', 'sMult']) {
+        const initial = getComputedStyle(root)
+          .getPropertyValue('--' + id)
+          .trim()
+        $(id).value = initial
+        $(id + 'Value').textContent = initial
+        $(id).addEventListener('input', (e) => {
+          root.style.setProperty('--' + id, e.target.value)
+          $(id + 'Value').textContent = e.target.value
+        })
+      }
+
+      // * ---------- 6. utilities ----------
+
+      const text = (n) =>
+        `<div class="${n}">Sample text</div>`
+      group(
+        'Text color',
+        [
+          'warning',
+          'success',
+          'highlight',
+          'hoverHighlight',
+          'text2',
+          'text3',
+        ],
+        text,
+      )
+      group(
+        'Text size / weight / style',
+        [
+          'sub',
+          'small',
+          'small2',
+          'medium',
+          'big',
+          'bold',
+          'black',
+          'uppercase caps',
+          'smallCaps',
+          'underline',
+          'strikethrough',
+        ],
+        text,
+      )
+      group(
+        '',
+        ['normal'],
+        (n) =>
+          `<b class="${n}">Sample text in a &lt;b&gt;</b>`,
+      )
+
+      group(
+        'Text layout',
+        ['textLeft', 'textCenter', 'textRight'],
+        (n) => `<div class="bg2 ${n}">Sample</div>`,
+      )
+      group(
+        '',
+        [
+          'pre',
+          'noWrap',
+          'breakWord',
+          'ellipsis',
+          'ellipsis2',
+          'ellipsis3',
+          'ellipsis4',
+        ],
+        (n) => {
+          const content =
+            {
+              pre: 'line one\n   line two',
+              breakWord:
+                'Donaudampfschifffahrtsgesellschaftskapitän',
+            }[n] ?? lorem
+          return `<div class="bg2 noOverflow"><div class="${n}">${content}</div></div>`
+        },
+      )
+
+      group(
+        'Backgrounds',
+        ['bg', 'bg2', 'bg3', 'noBg'],
+        (n) =>
+          `<div class="${n}" style="padding: 0.5em; border: 1px solid var(--bg3)">Sample</div>`,
+      )
+      group(
+        'Blending',
+        [
+          'screen',
+          'multiply',
+          'overlay',
+          'darken',
+          'lighten',
+          'colorDodge',
+          'colorBurn',
+          'hardLight',
+          'softLight',
+          'difference',
+          'exclusion',
+          'hue',
+          'saturation',
+          'color',
+          'luminosity',
+        ],
+        (n) =>
+          `<div style="background: linear-gradient(90deg, black, red, white); padding: 0.5em; isolation: isolate"><div class="${n}" style="background: #48c; height: 2em"></div></div>`,
+      )
+
+      group(
+        'Border radius',
+        [
+          'borderRadius',
+          'borderRadius2',
+          'noBorderRadius',
+          'rounded',
+        ],
+        (n) =>
+          `<div class="${n}" style="background: var(--highlight); height: 3em; width: 6em; margin: 0.3em"></div>`,
+      )
+
+      group(
+        'Sizing',
+        ['fullWidth', 'fullHeight', 'pageHeight'],
+        (n) =>
+          `<div class="stage scroll flex alignStart" style="height: 5em"><div class="box ${n}">${n === 'pageHeight' ? '100vh tall, scroll' : 'box'}</div></div>`,
+      )
+
+      group(
+        'Display',
+        ['block', 'inline inlineBlock'],
+        (n) =>
+          `<div class="stage"><span class="box ${n}">1</span> <span class="box ${n}">2</span></div>`,
+      )
+
+      const flexStage = (classes, inner = boxes(3)) =>
+        `<div class="stage ${classes}" style="height: 5em">${inner}</div>`
+      group(
+        'Flex containers',
+        [
+          'flex',
+          'flexRow',
+          'flexColumn',
+          'flexCenter',
+          'flexVerticalCenter flexVertCenter',
+          'flexHorizontalCenter flexHorizCenter',
+          'flexBetween',
+          'flexStretch',
+          'flexEnd',
+        ],
+        (n) => flexStage(n),
+      )
+      group('', ['flexWrap'], (n) =>
+        flexStage(n, boxes(20)),
+      )
+      group(
+        'Align (shown with .flex)',
+        ['alignStart', 'alignEnd', 'alignBaseline'],
+        (n) =>
+          flexStage(
+            'flex ' + n,
+            '<div class="box">1</div><div class="box" style="font-size: 2rem">2</div><div class="box">3</div>',
+          ),
+      )
+      group(
+        'Flex children (class is on the middle box)',
+        [
+          'alignSelfCenter',
+          'flexGrow',
+          'flexShrink',
+          'noFlex flexNone',
+          'minWidthNone',
+        ],
+        (n) => {
+          const long = {
+            flexShrink: 'shrinks and wraps to fit the row',
+            'noFlex flexNone': 'keeps its full width',
+            minWidthNone: `<div class="ellipsis">${lorem}</div>`,
+          }[n]
+          return flexStage(
+            'flex noOverflow',
+            `<div class="box">1</div><div class="box ${n}" style="background: var(--highlight3); color: var(--bg)">${long ?? 2}</div><div class="box">3</div>`,
+          )
+        },
+      )
+
+      group(
+        'Grid',
+        [
+          'grid2',
+          'grid3',
+          'grid4',
+          'grid5',
+          'grid6',
+          'grid7',
+          'grid8',
+        ],
+        (n) =>
+          `<div class="stage gapTiny ${n}">${boxes(8)}</div>`,
+      )
+      group(
+        '',
+        ['gridAuto'],
+        (n) =>
+          `<div class="small">--gridMin: 60px</div><div class="stage gapTiny ${n}" style="--gridMin: 60px">${boxes(8)}</div>`,
+        { min: 350 },
+      )
+      group(
+        'Gap (shown with .flex)',
+        [
+          'gapTiny',
+          'gapSmall',
+          'gap gridGap',
+          'gapBig',
+          'gapBig2',
+        ],
+        (n) =>
+          `<div class="stage flex ${n}" style="width: max-content">${boxes(3)}</div>`,
+        { min: 210 },
+      )
+
+      // * the "None" classes get a 1em starting value, so you can see which side they remove
+      const isNone = (n) => /^no|None/.test(n)
+      const pad = (n) =>
+        `<div class="stage ${n}" style="width: max-content; ${isNone(n) ? 'padding: 1em' : ''}"><div class="box">box</div></div>`
+      const mar = (n) =>
+        `<div class="stage" style="width: max-content; display: flow-root"><div class="box ${n}" style="${isNone(n) ? 'margin: 1em' : ''}">box</div></div>`
+      const sizes = (prefix) =>
+        ['Tiny', 'Small', '', 'Big'].map((s) => prefix + s)
+
+      group('Padding', sizes('pad'), pad)
+      for (const side of ['Top', 'Bot', 'Left', 'Right'])
+        group('', sizes('pad' + side), pad)
+      group(
+        '',
+        ['padLrSmall', 'padLr', 'padTbSmall', 'padTb'],
+        pad,
+      )
+      group(
+        'Padding: none (starting from 1em)',
+        [
+          'noPad padNone',
+          'noPadTop padTopNone',
+          'noPadBot padBotNone',
+          'noPadLeft padLeftNone',
+          'noPadRight padRightNone',
+        ],
+        pad,
+      )
+
+      group('Margin', sizes('mar'), mar)
+      for (const side of ['Top', 'Bot', 'Left', 'Right'])
+        group('', sizes('mar' + side), mar)
+      group(
+        'Margin: none (starting from 1em)',
+        [
+          'noMar marNone',
+          'noMarTop marTopNone',
+          'noMarBot marBotNone',
+          'noMarLeft marLeftNone',
+          'noMarRight marRightNone',
+        ],
+        mar,
+      )
+      group(
+        'Margin: auto (left and right)',
+        ['marAuto'],
+        (n) =>
+          flexStage(
+            'flex alignStart',
+            `<div class="box ${n}">box</div>`,
+          ),
+      )
+
+      // * the transform keeps .fixed inside its demo instead of sticking to the window
+      group(
+        'Position (box is offset by top/left: 1em)',
+        ['relative', 'absolute', 'fixed'],
+        (n) =>
+          `<div class="stage" style="height: 5em; transform: scale(1)"><div class="box ${n}" style="top: 1em; left: 1em; width: 4em">box</div>text after</div>`,
+      )
+      group(
+        '',
+        ['sticky'],
+        (n) =>
+          `<div class="stage scroll" style="height: 5em"><div class="box ${n}">sticky, scroll me</div>${lorem}</div>`,
+      )
+      $('utilities').insertAdjacentHTML(
+        'beforeend',
+        `<h4>Layering</h4>${demo(
+          '.z0 – .z5',
+          `<div class="relative" style="height: 6em">${[
+            5, 4, 3, 2, 1, 0,
+          ]
+            .map(
+              (z) =>
+                `<div class="box absolute z${z}" style="left: ${z * 2}em; top: ${z * 0.8}em; width: 3em; height: 3em; border: 1px solid var(--text)">z${z}</div>`,
+            )
+            .join('')}</div>`,
+        )}`,
+      )
+
+      group(
+        'Overflow & scroll',
+        [
+          'noOverflow overflowHidden',
+          'scroll',
+          'hideScrollbar',
+        ],
+        (n) =>
+          `<div class="stage ${n} ${n === 'hideScrollbar' ? 'scroll' : ''}" style="height: 5em">${lorem}</div>`,
+      )
+
+      group(
+        'Interaction (hover / click / select)',
+        [
+          'disabled',
+          'notAllowed',
+          'pointer',
+          'noPointer',
+          'pointerAuto',
+          'noSelect selectNone',
+          'selectable',
+        ],
+        (n) => {
+          const parent =
+            {
+              pointerAuto: 'pointer-events: none',
+              selectable:
+                'user-select: none; -webkit-user-select: none',
+            }[n] ?? ''
+          const label =
+            {
+              pointerAuto:
+                'clickable in a .noPointer parent',
+              'noSelect selectNone': 'try to select this',
+              selectable:
+                'selectable in an unselectable parent',
+            }[n] ?? 'Button'
+          return `<div style="${parent}">${/select/i.test(n) ? `<span class="${n}">${label}</span>` : `<button class="small ${n}" style="line-height: 1.2">${label}</button>`}</div>`
+        },
+      )
+
+      group(
+        'Opacity',
+        [
+          'o1',
+          'o2',
+          'o3',
+          'o4',
+          'o5',
+          'o6',
+          'o7',
+          'o8',
+          'o9',
+          'fade',
+          'fade2',
+          'sub fade',
+        ],
+        (n) =>
+          `<div class="${n}"><div class="box" style="background: var(--text); color: var(--bg)">Sample</div></div>`,
+        { min: 90 },
+      )
+      // * compound selector, not a pair of aliases
+      for (const el of document.querySelectorAll(
+        '#utilities code',
+      ))
+        if (el.textContent === '.sub .fade')
+          el.textContent = '.sub.fade'
+
+      group(
+        'Visibility (class is on the middle box)',
+        ['invisible', 'displayNone'],
+        (n) =>
+          `<div class="stage flex"><div class="box">1</div><div class="box ${n}">2</div><div class="box">3</div></div>`,
+      )
+      group(
+        'Responsive (breakpoint: 768px)',
+        [
+          'mobileHide desktopOnly',
+          'mobileOnly desktopHide',
+        ],
+        (n) =>
+          `<div class="stage flex"><div class="box">always</div><div class="box ${n}" style="background: var(--highlight3); color: var(--bg)">${n.split(' ')[0]}</div></div>`,
+      )
+
+      // * ---------- 7. transitions ----------
+
+      group(
+        'Utility (hover)',
+        [
+          'transition',
+          'transitionSlow',
+          'transitionSlow2',
+          'noTransition transitionNone',
+        ],
+        (n) =>
+          `<div class="stage slide"><div class="box ${n}">box</div></div>`,
+        { section: 'transitions' },
+      )
+
+      $('transitions').insertAdjacentHTML(
+        'beforeend',
+        `<h4>Vue &lt;Transition&gt; names (click to toggle)</h4><div class="demos" style="--demoMin: 260px">` +
+          ['page', 'fade', 'move']
+            .map((name) =>
+              demo(
+                `name="${name}"${name === 'move' ? ' (.move-move also animates list reordering)' : ''}`,
+                `<div class="flex gap alignStart relative"><button class="small" onclick="toggleVue(this, '${name}')">Toggle</button><div class="box">box</div></div>`,
+              ),
+            )
+            .join('') +
+          `</div>`,
+      )
+
+      /** Adds and removes the same classes Vue's <Transition name="..."> would. */
+      function toggleVue(button, name) {
+        const el = button.nextElementSibling
+        const entering = el.style.display === 'none'
+        const dir = entering ? 'enter' : 'leave'
+        const active = `${name}-${dir}-active`
+        const hidden = entering
+          ? `${name}-enter-from`
+          : `${name}-leave-to`
+
+        button.disabled = true
+        if (entering) {
+          el.classList.add(hidden, active)
+          el.style.display = ''
+          el.offsetWidth // * force a layout, so the starting state applies before we remove it
+          el.classList.remove(hidden)
+        } else el.classList.add(active, hidden)
+
+        setTimeout(() => {
+          if (!entering) el.style.display = 'none'
+          el.classList.remove(active, hidden)
+          button.disabled = false
+        }, 350)
+      }
+
+      // * ---------- nav + cleanup ----------
+
+      for (const h4 of document.querySelectorAll(
+        'section > h4',
+      ))
+        if (!h4.textContent)
+          h4.outerHTML = '<div style="height: 1rem"></div>'
+      for (const h2 of document.querySelectorAll(
+        'section > h2',
+      )) {
+        h2.id = h2.textContent.replace(/\W+/g, '')
+        $('nav').insertAdjacentHTML(
+          'beforeend',
+          `<a class="underline" href="#${h2.id}">${h2.textContent}</a>`,
+        )
+      }
+    </script>
+  </body>
+</html>

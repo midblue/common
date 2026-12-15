@@ -3,46 +3,47 @@
 /* ============================================================ */
 
 :root {
-  /* --- color: base hue / saturation multiplier */
-  --h: 60;
+  /* --- color: base hue / saturation multiplier
+     oklch(lightness chroma hue): the same lightness looks equally light in every hue, unlike hsl.
+     its hues are numbered differently: red 29, yellow 110, green 142, blue 264, pink 350 */
+  --h: 233;
   --sMult: 1;
 
   /* --- color: backgrounds */
-  --bg: hsl(var(--h), calc(5% * var(--sMult)), 100%);
-  --bg2: hsl(var(--h), calc(10% * var(--sMult)), 95%);
-  --bg3: hsl(var(--h), calc(20% * var(--sMult)), 90%);
+  --bg: oklch(100% 0 var(--h));
+  --bg2: oklch(96% calc(0.002 * var(--sMult)) var(--h));
+  --bg3: oklch(92.5% calc(0.009 * var(--sMult)) var(--h));
+  --bg4: oklch(85% calc(0.018 * var(--sMult)) var(--h));
 
   /* --- color: text */
-  --text: hsl(var(--h), calc(50% * var(--sMult)), 10%);
-  --text2: hsl(var(--h), calc(45% * var(--sMult)), 15%);
-  --text3: hsl(var(--h), calc(40% * var(--sMult)), 20%);
+  --text: oklch(22% calc(0.028 * var(--sMult)) var(--h));
+  --text2: oklch(33% calc(0.041 * var(--sMult)) var(--h));
+  --text3: oklch(43% calc(0.044 * var(--sMult)) var(--h));
+
+  /* --- color: exactly halfway between bg and text (oklab = halfway to the eye) */
+  --middle: color-mix(in oklab, var(--bg), var(--text));
+  --gray: var(--middle);
 
   /* --- color: accents */
-  --highlight: hsl(
-    var(--h),
-    calc(100% * min(1, var(--sMult) + 0.5)),
-    70%
+  --highlight: oklch(
+    80% calc(0.12 * min(1, var(--sMult) + 0.5)) var(--h)
   );
-  --highlight2: hsl(
-    var(--h),
-    calc(100% * min(1, var(--sMult) + 0.5)),
-    80%
+  --highlight2: oklch(
+    86.5% calc(0.083 * min(1, var(--sMult) + 0.5)) var(--h)
   );
-  --highlight3: hsl(
-    var(--h),
-    calc(100% * min(1, var(--sMult) + 0.5)),
-    35%
+  --highlight3: oklch(
+    54% calc(0.127 * min(1, var(--sMult) + 0.5)) var(--h)
   );
 
   /* --- color: status */
-  --success: hsl(120, 80%, 40%);
+  --success: oklch(68% 0.22 142);
 
-  --warningH: 15;
-  --warning: hsl(var(--warningH), 80%, 57%);
-  --warningL: hsl(var(--warningH), 85%, 65%);
+  --warningH: 38;
+  --warning: oklch(66.5% 0.174 var(--warningH));
+  --warningL: oklch(75.5% 0.127 var(--warningH));
 
   /* --- typography */
-  --lineHeight: 1.5;
+  --lineHeight: 1.45;
 
   --fontStack:
     'DM Sans', 'Noto Sans JP', 'Noto Sans', 'Helvetica',
@@ -53,6 +54,9 @@
   /* --- radii */
   --borderRadius: 6px;
   --borderRadius2: calc(var(--borderRadius) * 2);
+
+  /* --- sizes */
+  --controlHeight: 2.3rem; /* inputs, selects, toggles */
 
   /* --- spacing */
   --pagePadLr: 2.5rem;
@@ -67,6 +71,36 @@
   @media (max-width: 768px) {
     --mar: 1.5em;
     --marBig: 2em;
+  }
+}
+
+// * dark mode: swaps the bg and text scales. put it on <html> so the whole window changes,
+// * or on any element to darken just that part. (--middle is halfway either way, so it stays the same)
+.dark {
+  color-scheme: dark; // * scrollbars, dropdowns and other browser-drawn parts
+
+  --bg: oklch(22% calc(0.028 * var(--sMult)) var(--h));
+  --bg2: oklch(27% calc(0.032 * var(--sMult)) var(--h));
+  --bg3: oklch(33% calc(0.041 * var(--sMult)) var(--h));
+  --bg4: oklch(43% calc(0.044 * var(--sMult)) var(--h));
+
+  --text: oklch(100% 0 var(--h));
+  --text2: oklch(92.5% calc(0.009 * var(--sMult)) var(--h));
+  --text3: oklch(85% calc(0.018 * var(--sMult)) var(--h));
+
+  color: var(--text);
+  background: var(--bg);
+
+  // * the highlights don't swap, so the text on top of them shouldn't either
+  .primary {
+    --buttonColor: var(--bg);
+    --buttonColorHover: var(--bg);
+    --buttonColorActive: var(--bg);
+  }
+  .primary2 {
+    --buttonColor: var(--text);
+    --buttonColorHover: var(--text);
+    --buttonColorActive: var(--text);
   }
 }
 
@@ -184,7 +218,7 @@ h4,
 /* --- icons */
 
 .iconify {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   flex-shrink: 0;
   flex-grow: 0;
 }
@@ -198,7 +232,7 @@ h4,
   line-height: 1;
   font-weight: 600;
   font-size: 0.7em;
-  padding: 2px 4px;
+  padding: 2px 4px 0px 4px;
   text-align: center;
   min-width: 16px;
   border-radius: 4px;
@@ -220,6 +254,7 @@ button,
   --buttonColor: var(--text);
   --buttonColorHover: var(--text);
   --buttonColorActive: var(--bg);
+  --buttonRadius: var(--borderRadius);
 
   display: inline-block;
   font-family: inherit;
@@ -230,7 +265,7 @@ button,
   cursor: pointer;
   margin: 0;
   padding: 1em 2em;
-  border-radius: var(--borderRadius);
+  border-radius: var(--buttonRadius);
   box-shadow: inset 0 0 0 1px var(--bg3);
   background: var(--buttonBg);
   color: var(--buttonColor);
@@ -238,6 +273,13 @@ button,
   &:hover {
     background: var(--buttonBgHover);
     color: var(--buttonColorHover);
+  }
+
+  // * an icon beside text: centered on the capitals, without making the button taller
+  & > .iconify {
+    vertical-align: calc(0.35rem - 0.25em);
+    margin-top: -0.25em;
+    margin-bottom: -0.25em;
   }
 
   /* variants */
@@ -280,23 +322,76 @@ button,
     box-shadow: none;
   }
 
+  // * quieter than a normal button: outline only
+  &.secondary {
+    --buttonBg: transparent;
+    --buttonBgHover: var(--bg2);
+    --buttonBgActive: var(--bg3);
+    --buttonColorActive: var(--text);
+    box-shadow: inset 0 0 0 1px var(--bg4);
+  }
+
   /* sizes */
 
   &.big {
+    --buttonRadius: var(--borderRadius2);
     font-size: 1em !important;
-    padding: 2em 3em;
-    border-radius: var(--borderRadius2);
+    padding: 2em 4em;
   }
   &.small {
     font-size: 1em !important;
     padding: 0.5em 1em;
   }
-  &.icon {
-    font-size: 1.5em !important;
-    line-height: 1;
+  // * sits inside a line of text: on the same baseline, and short enough not to push lines apart
+  &.tiny {
+    font-size: 0.8em !important;
+    line-height: inherit;
+    // * trims the box to the capital letters, so equal padding really does center them, in any font
+    text-box: trim-both cap alphabetic;
+    padding: 0.38em 0.6em;
+    white-space: nowrap;
 
-    & > * {
-      margin-bottom: -0.1em;
+    & > .iconify {
+      font-size: 1em;
+      vertical-align: calc(0.5cap - 0.25em);
+    }
+  }
+  // * always a circle (square in a .buttonRow/.buttonColumn), same height as a normal button (1em text + 1em padding top & bottom)
+  &.icon {
+    --buttonRadius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    font-size: 1.5rem !important;
+    vertical-align: middle;
+  }
+  // * same height as a .big button (1.3em line + 2em padding top & bottom)
+  &.icon.big {
+    width: 5.3rem;
+    height: 5.3rem;
+    font-size: 2.5rem !important;
+
+    & > .iconify {
+      font-size: 1em;
+    }
+  }
+  // * as tall as one line of the surrounding text (1lh), so it sits inline without pushing lines apart
+  &.icon.small,
+  &.icon.tiny {
+    width: 1lh;
+    height: 1lh;
+    padding: 0;
+    text-box: normal;
+    font-size: 1em !important;
+    line-height: inherit;
+    vertical-align: top;
+
+    & > .iconify {
+      font-size: 1em;
     }
   }
 }
@@ -396,75 +491,102 @@ select {
   margin: 0.5em 0;
 }
 
+input,
+select {
+  height: var(--controlHeight);
+}
+input[type='file'] {
+  height: auto;
+}
+
 select option {
   background: var(--bg2);
 }
 
+// * thin line for a track, and a handle as tall as the other inputs
 input[type='range'] {
+  --trackHeight: 0.25rem;
+  --thumbWidth: 1.2rem;
   -webkit-appearance: none;
   appearance: none;
-  width: 100%;
-  height: 1em;
-  background: var(--bg2);
-  border-radius: 0.5em;
-  outline: none;
-  opacity: 1;
-  margin-top: 0.8em;
-  margin-bottom: 1em;
+  padding: 0;
+  vertical-align: middle;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: var(--trackHeight);
+    border-radius: var(--trackHeight);
+    background: var(--bg4);
+  }
+  &::-moz-range-track {
+    height: var(--trackHeight);
+    border-radius: var(--trackHeight);
+    background: var(--bg4);
+  }
 
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
+    width: var(--thumbWidth);
+    height: var(--controlHeight);
+    // * centers it on the line
+    margin-top: calc(
+      (var(--trackHeight) - var(--controlHeight)) / 2
+    );
     border: none;
-    width: 1.5em;
-    height: 1.5em;
-    background: var(--highlight);
     border-radius: var(--borderRadius);
-    cursor: pointer;
+    background: var(--highlight);
   }
-
   &::-moz-range-thumb {
-    width: 1.5em;
-    height: 1.5em;
+    width: var(--thumbWidth);
+    height: var(--controlHeight);
     border: none;
-    background: var(--highlight);
     border-radius: var(--borderRadius);
-    cursor: pointer;
+    background: var(--highlight);
   }
 }
 
+// * an on/off toggle: a knob that slides from left to right
 input[type='checkbox'] {
+  --knobGap: 0.25rem;
+  --knobSize: calc(
+    var(--controlHeight) - var(--knobGap) * 2
+  );
   -webkit-appearance: none;
   appearance: none;
-  width: 2.4em;
-  height: 2.4em;
-  padding: 0;
-  margin: 0.5em 0;
   display: inline-grid;
-  place-content: center;
+  place-content: center start;
+  flex-shrink: 0;
+  width: calc(var(--controlHeight) * 1.75);
+  height: var(--controlHeight);
+  padding: 0 var(--knobGap);
   vertical-align: middle;
   cursor: pointer;
-  background: var(--bg2);
-  box-shadow: inset 0 0 0 1px var(--bg3);
-  border-radius: var(--borderRadius);
+  background: var(--bg4);
+  box-shadow: none;
+  transition: background 0.15s;
 
   &::after {
     content: '';
-    width: 0.4em;
-    height: 0.75em;
-    border: solid var(--text);
-    border-width: 0 0.15em 0.15em 0;
-    transform: translateY(-0.05em) rotate(45deg) scale(0);
-    transition: transform 0.1s ease-in-out;
+    width: var(--knobSize);
+    height: var(--knobSize);
+    border-radius: calc(
+      var(--borderRadius) - var(--knobGap) / 2
+    );
+    background: var(--bg);
+    transition: transform 0.15s;
   }
 
   &:checked {
     background: var(--highlight);
-    box-shadow: none;
 
     &::after {
-      transform: translateY(-0.15em) translateX(0.05em)
-        rotate(45deg) scale(1.2);
+      // * the width left over beside the knob
+      transform: translateX(
+        calc(var(--controlHeight) * 0.75)
+      );
     }
   }
 }
@@ -641,8 +763,47 @@ select {
 .multiply {
   mix-blend-mode: multiply;
 }
+.overlay {
+  mix-blend-mode: overlay;
+}
+.darken {
+  mix-blend-mode: darken;
+}
+.lighten {
+  mix-blend-mode: lighten;
+}
+.colorDodge {
+  mix-blend-mode: color-dodge;
+}
+.colorBurn {
+  mix-blend-mode: color-burn;
+}
+.hardLight {
+  mix-blend-mode: hard-light;
+}
+.softLight {
+  mix-blend-mode: soft-light;
+}
+.difference {
+  mix-blend-mode: difference;
+}
+.exclusion {
+  mix-blend-mode: exclusion;
+}
+.hue {
+  mix-blend-mode: hue;
+}
+.saturation {
+  mix-blend-mode: saturation;
+}
+.color {
+  mix-blend-mode: color;
+}
+.luminosity {
+  mix-blend-mode: luminosity;
+}
 
-/* --- borders, radius, outline */
+/* --- border radius */
 
 .borderRadius {
   border-radius: var(--borderRadius);
@@ -654,11 +815,8 @@ select {
   border-radius: 0 !important;
 }
 .rounded {
-  border-radius: 0.5em;
+  border-radius: var(--borderRadius);
   overflow: hidden;
-}
-.outline {
-  box-shadow: 0 0 0 0.2em rgba(0, 0, 0, 0.5);
 }
 
 /* --- sizing */
@@ -1017,9 +1175,6 @@ select {
 }
 
 .marAuto {
-  margin: auto !important;
-}
-.marginAuto {
   margin-left: auto !important;
   margin-right: auto !important;
 }
@@ -1096,6 +1251,10 @@ select {
 .pointerAuto {
   pointer-events: auto;
 }
+.noSelect,
+.selectNone {
+  user-select: none;
+}
 .selectable {
   user-select: text;
 }
@@ -1148,12 +1307,14 @@ select {
 
 /* --- responsive */
 
-.mobileHide {
+.mobileHide,
+.desktopOnly {
   @media (max-width: 768px) {
     display: none !important;
   }
 }
-.mobileOnly {
+.mobileOnly,
+.desktopHide {
   @media (min-width: 769px) {
     display: none !important;
   }
