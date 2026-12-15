@@ -343,8 +343,16 @@
         font-size: 1em;
       }
       button.icon.small,
+      .button.icon.small {
+        width: 2.2em;
+        height: 2.2em;
+        font-size: 1em !important;
+      }
+      button.icon.small > .iconify,
+      .button.icon.small > .iconify {
+        font-size: 1em;
+      }
       button.icon.tiny,
-      .button.icon.small,
       .button.icon.tiny {
         width: 1lh;
         height: 1lh;
@@ -354,9 +362,7 @@
         line-height: inherit;
         vertical-align: top;
       }
-      button.icon.small > .iconify,
       button.icon.tiny > .iconify,
-      .button.icon.small > .iconify,
       .button.icon.tiny > .iconify {
         font-size: 1em;
       }
@@ -1540,14 +1546,34 @@
             </button>
           </div>
           <div>
-            <code>button.icon.small</code>
+            <code>button.icon.small</code
+            ><button class="icon small">
+              <span>★</span>
+            </button>
+            <button class="icon small" aria-label="clock">
+              <svg
+                class="iconify"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 3" />
+              </svg>
+            </button>
+          </div>
+          <div>
+            <code>button.icon.tiny</code>
             <p>
               Fits in a line
-              <button class="icon small">
+              <button class="icon tiny">
                 <span>★</span>
               </button>
               of text, also
-              <button class="icon small" aria-label="clock">
+              <button class="icon tiny" aria-label="clock">
                 <svg
                   class="iconify"
                   width="1em"

@@ -379,8 +379,17 @@ button,
       font-size: 1em;
     }
   }
+  // * same height as a .small button (1.2em line + 0.5em padding top & bottom)
+  &.icon.small {
+    width: 2.2em;
+    height: 2.2em;
+    font-size: 1em !important;
+
+    & > .iconify {
+      font-size: 1em;
+    }
+  }
   // * as tall as one line of the surrounding text (1lh), so it sits inline without pushing lines apart
-  &.icon.small,
   &.icon.tiny {
     width: 1lh;
     height: 1lh;
