@@ -14,9 +14,23 @@
 #   1. nvm alias default <version>
 #   2. npm install -g pnpm
 # Don't install pm2 again! That's how you end up with two of them that can't see each other.
+# The server has one pm2, which /usr/local/bin/pm2 always runs, whichever node nvm is using.
 # It keeps running on the node it was installed with, so don't uninstall that version.
 
 host="${GOLIVE_HOST:-root@p.jasperstephenson.com}"
+pm2=/usr/local/bin/pm2
+
+# colors, only when this is running in a terminal (the server gets told through GOLIVE_COLOR)
+if [ -t 1 ]; then GOLIVE_COLOR=1; fi
+bold="" dim="" red="" green="" yellow="" reset=""
+if [ -n "${GOLIVE_COLOR:-}" ]; then
+  bold=$'\e[1m' dim=$'\e[2m' red=$'\e[31m' green=$'\e[32m' yellow=$'\e[33m' reset=$'\e[0m'
+fi
+step() { printf '\n%s→ %s%s\n' "$bold" "$*" "$reset"; }
+info() { printf '%s  %s%s\n' "$dim" "$*" "$reset"; }
+warn() { printf '%s! %s%s\n' "$yellow" "$*" "$reset"; }
+good() { printf '\n%s✓ %s%s\n' "$green$bold" "$*" "$reset"; }
+fail() { printf '\n%s✗ %s%s\n' "$red$bold" "$*" "$reset"; exit 1; }
 
 # runs here, on your computer
 local_() {
@@ -28,76 +42,50 @@ local_() {
   fi
 
   if [ -n "$(git status --porcelain)" ]; then
-    echo "Note: you have uncommitted changes, which won't go live."
+    warn "You have uncommitted changes, which won't go live."
   fi
+  step "Pushing from here"
   git pull --no-rebase --no-edit
   git push
 
   # sends this file over ssh, so the server never has an old copy
-  ssh "$host" "bash -s -- --onServer '$folder' '$pm2Name' '$data'" < "$0"
+  step "Connecting to $host"
+  ssh "$host" "GOLIVE_COLOR=${GOLIVE_COLOR:-} bash -s -- --onServer '$folder' '$pm2Name' '$data'" < "$0"
 
   # get the data commit that the server just pushed
-  if [ -n "$data" ]; then git pull --no-rebase --no-edit; fi
-}
-
-# Each node version can have its own pm2, with its own daemon that can't see the others' apps.
-# This finds the daemon that's running the most apps, and sets $pm2 to the command that talks to it.
-# Looks at processes instead of asking pm2, because asking would start a new daemon if there wasn't one.
-findPm2() {
-  local daemon count best="" bestCount=-1 total=0
-  for daemon in $(pgrep -u "$(id -u)" -f '^PM2 .*God Daemon' || true); do
-    count="$(pgrep -c -P "$daemon" || true)" # apps are children of their daemon
-    total=$((total + 1))
-    echo "Found pm2 daemon $daemon, running $count: $(readlink "/proc/$daemon/exe")"
-    if [ "$count" -gt "$bestCount" ]; then best="$daemon" bestCount="$count"; fi
-  done
-  if [ -z "$best" ]; then echo "pm2 isn't running on the server."; exit 1; fi
-  if [ "$total" -gt 1 ]; then echo "Warning: $total pm2 daemons are running! Using $best."; fi
-
-  # the daemon's title ends with its home folder: "PM2 v5.3.0: God Daemon (/root/.pm2)"
-  local home bin
-  home="$(ps -ww -o args= -p "$best" | sed 's/.*God Daemon (\(.*\)).*/\1/')"
-  # two daemons can share a home folder, but then pm2 can only talk to the newest one
-  if [ "$(cat "$home/pm2.pid" 2>/dev/null || true)" != "$best" ]; then
-    echo "pm2 daemon $best has the most apps, but another daemon has taken over $home, so it can't be reached."
-    echo "Nothing was changed. Sort out the extra daemon on the server first."
-    exit 1
+  if [ -n "$data" ]; then
+    step "Getting the live data back here"
+    git pull --no-rebase --no-edit
   fi
-
-  # use the pm2 that was installed next to the daemon's node, if it's still there
-  bin="$(dirname "$(readlink "/proc/$best/exe")")"
-  if [ ! -x "$bin/pm2" ]; then
-    command -v pm2 >/dev/null || { echo "Can't find pm2 on the server."; exit 1; }
-    bin="$(dirname "$(command -v pm2)")"
-  fi
-  # the PATH is only changed for pm2, so the build still uses the project's node
-  pm2=(env "PM2_HOME=$home" "PATH=$bin:$PATH" "$bin/pm2")
 }
 
 # runs on the server
 server_() {
   local folder="$1" pm2Name="$2" data="${3:-}"
 
-  cd "$HOME/$folder" || exit 1
+  cd "$HOME/$folder" || fail "Can't find the folder $folder on the server."
 
   # nvm has to load before "set -eu", which breaks it
   export NVM_DIR="$HOME/.nvm"
   . "$NVM_DIR/nvm.sh"
   # pnpm is only installed for the default node, so keep it as a fallback
   export PATH="$PATH:$(dirname "$(nvm which default)"):$HOME/.local/share/pnpm:$HOME/.bun/bin"
-  if [ -f .nvmrc ]; then nvm use || exit 1; fi
+  if [ -f .nvmrc ]; then nvm use >/dev/null || fail "Can't use the node version in .nvmrc."; fi
   set -euo pipefail
 
   # check before changing anything
   local tool
-  for tool in git node pnpm; do
-    command -v "$tool" >/dev/null || { echo "Can't find $tool on the server."; exit 1; }
+  for tool in git node pnpm "$pm2"; do
+    command -v "$tool" >/dev/null || fail "Can't find $tool on the server."
   done
-  local pm2
-  findPm2
-  "${pm2[@]}" describe "$pm2Name" >/dev/null || { echo "pm2 has no app called $pm2Name."; exit 1; }
-  echo "Building with node $(node -v)"
+  # looks at processes, because asking pm2 would start a daemon if there wasn't one
+  local daemons
+  daemons="$(pgrep -c -f '^PM2 .*God Daemon' || true)"
+  if [ "$daemons" != 1 ]; then fail "There should be 1 pm2 daemon running on the server, but there are $daemons."; fi
+  "$pm2" describe "$pm2Name" >/dev/null 2>&1 || fail "pm2 has no app called $pm2Name."
+  info "$pm2Name, in ~/$folder, with node $(node -v)"
 
+  step "Pulling on the server"
   if [ -n "$data" ]; then
     # git won't commit without a name and email
     if [ -z "$(git config user.email || true)" ]; then
@@ -110,17 +98,18 @@ server_() {
     fi
     if ! git pull --no-rebase --no-edit; then
       git merge --abort 2>/dev/null || true
-      echo "Couldn't pull, so nothing was restarted. The data is committed on the server."
-      exit 1
+      fail "Couldn't pull, so nothing was restarted. The data is committed on the server."
     fi
     git push
   else
     git pull --ff-only
   fi
 
+  step "Installing"
   pnpm install --frozen-lockfile
 
   if [ -n "$(node -p "require('./package.json').scripts?.build || ''")" ]; then
+    step "Building"
     # keep the working build, in case the new one fails
     # (nuxt builds to .output, plain typescript projects build to dist)
     local out
@@ -135,28 +124,41 @@ server_() {
           mv "${out}Backup" "$out"
         fi
       done
-      echo "Build failed, so nothing was restarted."
-      exit 1
+      fail "Build failed, so nothing was restarted."
     fi
     rm -rf .outputBackup distBackup
   fi
 
-  # follow the logs from just before the restart until ~10 seconds after, to catch load errors
-  timeout 12 "${pm2[@]}" logs "$pm2Name" --lines 0 &
+  step "Restarting, then watching the logs for 10 seconds"
+  # follow the logs from just before the restart, to catch load errors
+  timeout 12 "$pm2" logs "$pm2Name" --raw --lines 0 | sed -u '/\[TAILING\]/d; s/^/  /' &
   local logs=$!
   sleep 2
 
   # restarting by name keeps the settings pm2 already has, including its node version
-  "${pm2[@]}" restart "$pm2Name"
+  "$pm2" restart "$pm2Name" >/dev/null || fail "pm2 couldn't restart $pm2Name."
   local pid
-  pid="$("${pm2[@]}" pid "$pm2Name")"
+  pid="$("$pm2" pid "$pm2Name")"
   wait "$logs" || true # timeout always counts as an error
   # a different pid means it crashed and pm2 started it again
-  if [ -z "$pid" ] || [ "$pid" = "0" ] || [ "$pid" != "$("${pm2[@]}" pid "$pm2Name")" ]; then
-    echo "$pm2Name is not staying up!"
-    exit 1
+  if [ -z "$pid" ] || [ "$pid" = "0" ] || [ "$pid" != "$("$pm2" pid "$pm2Name")" ]; then
+    fail "$pm2Name is not staying up!"
   fi
-  echo "$pm2Name is live"
+  checkPort "$pid"
+  good "$pm2Name is live${port:+ on port $port} (took ${SECONDS}s)"
+}
+
+# Makes sure the app is listening on its PORT, because pm2 can call an app "online" when it didn't load.
+# Gives slow starters 20 more seconds. Skips apps that have no PORT set in pm2.
+checkPort() {
+  port="$(tr '\0' '\n' <"/proc/$1/environ" | sed -n 's/^PORT=//p' || true)"
+  if [ -z "$port" ]; then warn "No PORT set in pm2, so I can't check that it's listening."; return; fi
+  local try
+  for try in {1..20}; do
+    if [ -n "$(ss -ltnH "sport = :$port")" ]; then return; fi
+    sleep 1
+  done
+  fail "It's running, but nothing is listening on port $port! Check: pm2 logs"
 }
 
 if [ "${1:-}" = "--onServer" ]; then
