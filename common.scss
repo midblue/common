@@ -56,7 +56,7 @@
   --borderRadius2: calc(var(--borderRadius) * 2);
 
   /* --- sizes */
-  --controlHeight: 2.3rem; /* inputs, selects, toggles */
+  --controlHeight: 2.3rem; /* inputs, selects */
 
   /* --- spacing */
   --pagePadLr: 2.5rem;
@@ -512,12 +512,14 @@ select option {
   background: var(--bg2);
 }
 
-// * thin line for a track, and a handle as tall as the other inputs
+// * thin line for a track, and a handle as tall as the checkbox toggle
 input[type='range'] {
   --trackHeight: 0.25rem;
-  --thumbWidth: 1.2rem;
+  --thumbHeight: 1.5rem;
+  --thumbWidth: 1.5rem;
   -webkit-appearance: none;
   appearance: none;
+  height: var(--thumbHeight);
   padding: 0;
   vertical-align: middle;
   background: none;
@@ -539,10 +541,10 @@ input[type='range'] {
     -webkit-appearance: none;
     appearance: none;
     width: var(--thumbWidth);
-    height: var(--controlHeight);
+    height: var(--thumbHeight);
     // * centers it on the line
     margin-top: calc(
-      (var(--trackHeight) - var(--controlHeight)) / 2
+      (var(--trackHeight) - var(--thumbHeight)) / 2
     );
     border: none;
     border-radius: var(--borderRadius);
@@ -550,7 +552,7 @@ input[type='range'] {
   }
   &::-moz-range-thumb {
     width: var(--thumbWidth);
-    height: var(--controlHeight);
+    height: var(--thumbHeight);
     border: none;
     border-radius: var(--borderRadius);
     background: var(--highlight);
@@ -559,17 +561,18 @@ input[type='range'] {
 
 // * an on/off toggle: a knob that slides from left to right
 input[type='checkbox'] {
-  --knobGap: 0.25rem;
+  --toggleHeight: 1.5rem;
+  --knobGap: 0.2rem;
   --knobSize: calc(
-    var(--controlHeight) - var(--knobGap) * 2
+    var(--toggleHeight) - var(--knobGap) * 2
   );
   -webkit-appearance: none;
   appearance: none;
   display: inline-grid;
   place-content: center start;
   flex-shrink: 0;
-  width: calc(var(--controlHeight) * 1.75);
-  height: var(--controlHeight);
+  width: calc(var(--toggleHeight) * 1.75);
+  height: var(--toggleHeight);
   padding: 0 var(--knobGap);
   vertical-align: middle;
   cursor: pointer;
@@ -594,7 +597,7 @@ input[type='checkbox'] {
     &::after {
       // * the width left over beside the knob
       transform: translateX(
-        calc(var(--controlHeight) * 0.75)
+        calc(var(--toggleHeight) * 0.75)
       );
     }
   }
