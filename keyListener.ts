@@ -4,6 +4,24 @@ function id() {
 
 type KeyEventType = 'keydown' | 'keyup'
 
+/** The bits of a KeyboardEvent we use, for projects without DOM types (server-side tsconfigs). */
+interface KeyEventStub {
+  key: string
+  ctrlKey: boolean
+  metaKey: boolean
+  shiftKey: boolean
+  altKey: boolean
+  preventDefault: () => void
+  stopPropagation: () => void
+}
+
+/** The real KeyboardEvent when DOM types exist, otherwise the stub above. */
+type KeyEvent = typeof globalThis extends {
+  KeyboardEvent: { prototype: infer E }
+}
+  ? E
+  : KeyEventStub
+
 interface KeyListener {
   id: string
   key: string
@@ -16,7 +34,7 @@ interface KeyListener {
   /** default: 'keydown' */
   eventType?: KeyEventType
   handler: (
-    event: KeyboardEvent,
+    event: KeyEvent,
     next: () => void | Promise<void>,
   ) => void | Promise<void>
 }
@@ -41,17 +59,19 @@ export function unlisten(id: string) {
   listenerStack.splice(index, 1)
 }
 
-if (typeof window !== 'undefined') {
-  window.addEventListener('keydown', (event) =>
+// * typed loosely so this file compiles without DOM types
+const win = (globalThis as any).window
+if (win) {
+  win.addEventListener('keydown', (event: KeyEvent) =>
     handleEvent(event, 'keydown'),
   )
-  window.addEventListener('keyup', (event) =>
+  win.addEventListener('keyup', (event: KeyEvent) =>
     handleEvent(event, 'keyup'),
   )
 }
 
 async function handleEvent(
-  event: KeyboardEvent,
+  event: KeyEvent,
   type: KeyEventType,
 ) {
   const key = event.key
